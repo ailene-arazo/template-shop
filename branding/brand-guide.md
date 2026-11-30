@@ -1,6 +1,6 @@
 # Brand Guide (DRAFT v0.1)
 
-**Status:** Draft. The name isn't chosen yet. Check availability before deciding (see the bottom of this page).
+**Status:** Draft. The owner chose **Kaya Co.** on 2026-11-30. Availability check results are at the bottom of this page.
 **Created:** 2026-11-30 · Decision: [D-003](../DECISIONS.md)
 
 ## Brand brief
@@ -97,3 +97,20 @@ Even then, a middle path usually works: give the SaaS its own name with "by Kaya
 - [ ] Search trademarks at **IPOPHL** (PH) and **USPTO / WIPO** (international) in software and stationery classes
 - [ ] Check FB, Instagram, and TikTok handles
 - [ ] Say it out loud to 3 friends, one of them non-Filipino
+
+## Availability check (2026-11-30)
+Checked automatically. Web search wasn't available, so trademarks still need a manual check.
+
+| Item | Result |
+|---|---|
+| kayaco.com | ❌ Taken. Registered since 2000 and listed **for sale** by a domain broker (likely expensive) |
+| getkaya.com / shopkaya.com | ❌ Taken (other businesses) |
+| **kayasheets.com** | ✅ **Available** (confirmed through the official .com registry) |
+| kaya.co / kayaco.co / kayaco.ph | ❓ Couldn't confirm. Check at a domain registrar such as Namecheap or dot.ph |
+| Gumroad `kayaco` | ❌ Taken (an empty profile with no products) |
+| Gumroad `kayasheets` | ✅ Available |
+| Instagram / TikTok `kayaco` | ❌ Appear taken |
+| Etsy shop names | ❓ Etsy blocked automatic checks. Try the name during Etsy signup |
+| Trademarks (IPOPHL, USPTO) | ❓ Not checked. Search manually |
+
+**Takeaway:** the exact handle "kayaco" is already used on several sites. The brand can stay **Kaya Co.**, with **"Kaya Sheets"** as the handle and domain. This matches the plan to name products under the main brand, and kayasheets.com is available.
