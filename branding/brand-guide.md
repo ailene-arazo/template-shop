@@ -142,3 +142,18 @@ Checked against the official .com registry and Gumroad. Instagram, TikTok, Etsy,
 | Winly | Win + friendly | ⚠️ only winlyco.com | ❌ taken |
 
 Names ending in "Sheets" only cover spreadsheets, so the "-wise" names work better as the main brand.
+
+## Round 3 name options (2026-11-30)
+Out of about 60 names checked, these had the .com free. All the Gumroad handles in this table are free too.
+
+| Name | Idea | .com |
+|---|---|---|
+| **Ubewise** ⭐ | Ube (the famous purple yam) + wise. Fun, catchy worldwide, and unmistakably Filipino | ✅ ubewise.com |
+| **Sinagly** | *Sinag* (ray of light) + "-ly", so it sounds like a modern app | ✅ sinagly.com |
+| **Mango Sheets** | Sunny, tropical, and matches the yellow palette. Template line only | ✅ mangosheets.com |
+| **Ligaya Co.** | *Ligaya* = happiness | ✅ ligayaco.com |
+| **Calamansiwise** | Calamansi (PH lime) + wise. Fun, but long | ✅ calamansiwise.com |
+| Sinag Lab | Ray of light + lab | ✅ sinaglab.com |
+| Lakaswise / Tibaywise | Strength / resilience + wise. Hard for foreign buyers to say | ✅ |
+
+Taken: mangowise, mangoco, happymango, sinagco, ubeco, ligayaly, pennywise, tallyho, nestwise, and others.
