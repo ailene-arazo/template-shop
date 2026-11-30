@@ -4,6 +4,15 @@ Newest first. Each entry records what we decided, why, and the alternatives we c
 
 ---
 
+## D-008: Sell on Raket.ph too; market with faceless IG/TikTok content + FB groups
+**Date:** 2026-11-30 · **Plan:** [marketing-plan.md](ideas/template-shop/marketing-plan.md)
+
+- **Decision:** List the tax tracker on Raket.ph at the same ₱349 price. Market with 3 faceless posts a week (carousels, screen-recording Reels/TikToks), helpful answers in Facebook groups, and later a free lead magnet and affiliates.
+- **Why:** Free channels, no face needed, about 1.5 hours a week by batching posts on Sunday.
+- **Open question:** Confirm that Raket.ph allows digital product listings. If not, list it as a setup service.
+
+---
+
 ## D-007: Every product gets interactive filters + a one-page PDF report; Google Sheets via a "copy" link
 **Date:** 2026-11-30
 

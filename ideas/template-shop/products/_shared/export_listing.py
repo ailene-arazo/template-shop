@@ -1,7 +1,8 @@
 """Export each <section class="slide" id="..."> in a listing.html to its own PNG.
 
 python export_listing.py <path/to/listing.html> <out_dir>
-Uses headless Edge; each slide is shown alone via a URL hash, sized to its own dimensions.
+Uses headless Edge; each slide is rendered alone at its own size.
+Add data-size="1080x1350" (or any WxH) to a <section> for custom sizes, e.g. Instagram or TikTok.
 """
 import sys, re, pathlib, subprocess, tempfile, shutil
 
@@ -10,11 +11,12 @@ html = pathlib.Path(sys.argv[1]).resolve()
 out = pathlib.Path(sys.argv[2]).resolve()
 out.mkdir(parents=True, exist_ok=True)
 src = html.read_text(encoding="utf-8")
-slides = re.findall(r'<section class="slide( sq)?[^"]*" id="([^"]+)"', src)
+slides = re.findall(r'<section class="slide( sq)?[^"]*" id="([^"]+)"(?: data-size="(\d+)x(\d+)")?', src)
 
-# A tiny wrapper page per slide: loads listing.html in an iframe-free way by injecting CSS that hides other slides.
-for sq, sid in slides:
-    w, h = (600, 600) if sq else (1280, 720)
+# A tiny wrapper page per slide: injects CSS that hides every other slide.
+# Size: data-size="WxH" if given, else 600x600 for .sq, else 1280x720.
+for sq, sid, dw, dh in slides:
+    w, h = (int(dw), int(dh)) if dw else ((600, 600) if sq else (1280, 720))
     page = src.replace("</style>", f"""
   body{{background:transparent;margin:0}}
   .slide{{display:none;margin:0}}

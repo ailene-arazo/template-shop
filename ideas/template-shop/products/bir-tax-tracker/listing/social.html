@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  Raket.ph square image + Instagram/TikTok posts for the BIR 8% Tax Tracker.
+  Export: python ideas/template-shop/products/_shared/export_listing.py <this file> <out dir>
+  Sizes: Raket square 1080x1080 · IG carousel 1080x1350 (4:5) · Stories/Reels/TikTok cover 1080x1920 (9:16)
+-->
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--ube:#6B3FA0;--ubeD:#5B2E91;--ubeL:#E6D9F5;--yellow:#ECE21C;--coral:#EC532B;--pink:#F4C2D0;--teal:#80CEC3;--black:#121212}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#ccc;font-family:Poppins,Arial,sans-serif;color:var(--black)}
+  .slide{position:relative;overflow:hidden;background:var(--ube);margin-bottom:20px}
+  .s11{width:1080px;height:1080px}.s45{width:1080px;height:1350px}.s916{width:1080px;height:1920px}
+  .fred,h1,h2{font-family:Fredoka,Arial,sans-serif}
+  h1{font-weight:700;color:#fff;line-height:1.02;letter-spacing:-1.5px}
+  h2{font-weight:700;color:var(--ube);line-height:1.05;letter-spacing:-1px}
+  .y{color:var(--yellow)}.c{color:var(--coral)}
+  .blob{position:absolute;border-radius:50%}
+  .logo{position:absolute;display:flex;align-items:center;gap:10px;font-family:Fredoka;font-weight:700;letter-spacing:-.5px;color:#fff}
+  .logo .w{color:var(--yellow)}
+  .badge{display:inline-block;font-family:Fredoka;font-weight:600;border-radius:999px;padding:12px 30px}
+  .card{position:absolute;background:#fff;border-radius:28px;box-shadow:0 24px 50px rgba(0,0,0,.28);overflow:hidden}
+  .card img{display:block;width:100%}
+  .light{background:var(--ubeL)}
+  .bubble{position:absolute;background:#fff;color:var(--ube);font-family:Fredoka;font-weight:600;border-radius:30px;padding:22px 32px;box-shadow:0 14px 30px rgba(0,0,0,.2)}
+  .bubble:after{content:"";position:absolute;width:30px;height:30px;background:#fff;transform:rotate(45deg)}
+  .b-left:after{left:-12px;top:50%;margin-top:-15px}
+  .b-down:after{bottom:-12px;left:60px}
+  .swipe{position:absolute;bottom:50px;right:60px;font-family:Fredoka;font-weight:600;font-size:34px;color:#fff;display:flex;align-items:center;gap:12px}
+  .light .swipe{color:var(--ube)}
+  .dots{position:absolute;bottom:62px;left:60px;display:flex;gap:12px}
+  .dots i{width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.4)}
+  .dots i.on{background:var(--yellow);width:44px;border-radius:10px}
+  .light .dots i{background:rgba(107,63,160,.25)}.light .dots i.on{background:var(--ube)}
+  .pain{background:#fff;border-radius:24px;padding:26px 32px;font-size:34px;font-weight:600;display:flex;gap:18px;align-items:center;margin-bottom:22px}
+  .pain b{font-size:44px}
+  .step{display:flex;gap:26px;align-items:center;margin-bottom:34px}
+  .step .n{width:92px;height:92px;border-radius:50%;background:var(--yellow);color:var(--ube);font-family:Fredoka;font-weight:700;font-size:50px;display:flex;align-items:center;justify-content:center;flex:none}
+  .step .t{font-size:36px;font-weight:600;color:#fff;line-height:1.25}
+  .step .t small{display:block;font-size:26px;font-weight:400;opacity:.85}
+  .price{font-family:Fredoka;font-weight:700}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="sprout" viewBox="20 10 180 170"><path d="M58 80 V114 Q58 158 100 158 Q142 158 142 114 V80" stroke="#fff" stroke-width="30" fill="none" stroke-linecap="round"/><path d="M142 64 Q128 30 98 30 Q108 60 142 64Z" fill="#80CEC3"/><path d="M142 64 Q156 22 188 24 Q176 60 142 64Z" fill="#A8E3DA"/></symbol>
+  <symbol id="sproutP" viewBox="20 10 180 170"><path d="M58 80 V114 Q58 158 100 158 Q142 158 142 114 V80" stroke="#6B3FA0" stroke-width="30" fill="none" stroke-linecap="round"/><path d="M142 64 Q128 30 98 30 Q108 60 142 64Z" fill="#80CEC3"/><path d="M142 64 Q156 22 188 24 Q176 60 142 64Z" fill="#5FB8AC"/></symbol>
+  <symbol id="buddyO" viewBox="14 24 172 162"><path d="M100 70 Q84 38 60 42 Q70 68 100 70Z" fill="#80CEC3" stroke="#fff" stroke-width="6"/><path d="M100 70 Q118 34 144 38 Q130 68 100 70Z" fill="#5FB8AC" stroke="#fff" stroke-width="6"/><ellipse cx="100" cy="122" rx="66" ry="54" fill="#6B3FA0" stroke="#fff" stroke-width="6"/><circle cx="78" cy="114" r="10" fill="#fff"/><circle cx="80" cy="116" r="5.5" fill="#121212"/><circle cx="122" cy="114" r="10" fill="#fff"/><circle cx="124" cy="116" r="5.5" fill="#121212"/><path d="M82 138 Q100 156 118 138" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="62" cy="136" r="8" fill="#F4C2D0" opacity=".85"/><circle cx="138" cy="136" r="8" fill="#F4C2D0" opacity=".85"/></symbol>
+  <!-- worried buddy: flat mouth + sweat drop -->
+  <symbol id="buddyW" viewBox="14 24 172 162"><path d="M100 70 Q84 38 60 42 Q70 68 100 70Z" fill="#80CEC3" stroke="#fff" stroke-width="6"/><path d="M100 70 Q118 34 144 38 Q130 68 100 70Z" fill="#5FB8AC" stroke="#fff" stroke-width="6"/><ellipse cx="100" cy="122" rx="66" ry="54" fill="#6B3FA0" stroke="#fff" stroke-width="6"/><circle cx="78" cy="114" r="10" fill="#fff"/><circle cx="78" cy="118" r="5.5" fill="#121212"/><circle cx="122" cy="114" r="10" fill="#fff"/><circle cx="122" cy="118" r="5.5" fill="#121212"/><path d="M84 146 Q100 136 116 146" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M150 84 Q160 100 150 108 Q140 100 150 84Z" fill="#9FD9F7" stroke="#fff" stroke-width="3"/></symbol>
+</defs></svg>
+
+<!-- ============ RAKET.PH SQUARE ============ -->
+<section class="slide s11" id="raket-01-square" data-size="1080x1080">
+  <div class="blob" style="width:700px;height:700px;background:#7B4BB7;right:-260px;top:-260px"></div>
+  <div class="blob" style="width:260px;height:260px;background:var(--yellow);left:-90px;bottom:-90px"></div>
+  <div class="logo" style="left:64px;top:56px;font-size:46px"><svg width="62" height="58"><use href="#sprout"/></svg><span>ube<span class="w">wise</span></span></div>
+  <div style="position:absolute;left:64px;top:160px"><span class="badge" style="background:var(--yellow);font-size:30px">🇵🇭 Para sa PH freelancers</span></div>
+  <h1 style="position:absolute;left:64px;top:250px;font-size:104px">BIR <span class="y">8%</span><br>Tax Tracker</h1>
+  <p style="position:absolute;left:68px;top:480px;font-size:34px;color:#fff;width:560px;line-height:1.35">Alam mo agad ang 1701Q mo. Excel + Google Sheets.</p>
+  <div class="card" style="left:64px;top:620px;width:700px;border-radius:20px;transform:rotate(-2deg)"><img src="../screens/dashboard-filtered.png"></div>
+  <svg style="position:absolute;right:50px;bottom:60px" width="270" height="254"><use href="#buddyO"/></svg>
+  <div style="position:absolute;right:56px;top:500px;background:var(--coral);color:#fff;border-radius:30px;padding:18px 28px;text-align:center;transform:rotate(4deg)">
+    <div class="fred" style="font-size:26px;font-weight:600">Instant download</div>
+    <div class="price" style="font-size:64px">₱349</div></div>
+</section>
+
+<!-- ============ IG CAROUSEL A: "BIR 8% made simple" (1080x1350) ============ -->
+<section class="slide s45" id="ig-a1-hook" data-size="1080x1350">
+  <div class="blob" style="width:760px;height:760px;background:#7B4BB7;right:-300px;top:-240px"></div>
+  <div class="logo" style="left:64px;top:60px;font-size:42px"><svg width="56" height="52"><use href="#sprout"/></svg><span>ube<span class="w">wise</span></span></div>
+  <h1 style="position:absolute;left:64px;top:250px;font-size:112px">Freelancer ka?<br><span class="y">Magkano ang<br>tax mo this<br>quarter?</span></h1>
+  <p style="position:absolute;left:68px;top:860px;font-size:40px;color:#fff;width:640px;line-height:1.35">Kung hindi ka sure, para sa'yo 'to. 👇</p>
+  <svg style="position:absolute;right:60px;bottom:170px" width="330" height="310"><use href="#buddyW"/></svg>
+  <div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+  <div class="swipe">Swipe ➜</div>
+</section>
+
+<section class="slide s45 light" id="ig-a2-pain" data-size="1080x1350">
+  <div class="logo" style="left:64px;top:60px;font-size:36px;color:var(--black)"><svg width="48" height="44"><use href="#sproutP"/></svg><span><span style="color:var(--ube)">ube</span>wise</span></div>
+  <h2 style="position:absolute;left:64px;top:170px;font-size:84px">Sound familiar? 😅</h2>
+  <div style="position:absolute;left:64px;right:64px;top:330px">
+    <div class="pain"><b>🤯</b>"Cumulative" daw ang 8%… ano 'yon?</div>
+    <div class="pain"><b>🧾</b>May Form 2307 ako pero 'di ko alam saan ilalagay</div>
+    <div class="pain"><b>💱</b>USD ang bayad sa'kin, paano i-convert?</div>
+    <div class="pain"><b>📅</b>Kailan ulit deadline ng 1701Q?!</div>
+    <div class="pain"><b>🤔</b>8% ba o graduated ang mas tipid?</div>
+  </div>
+  <div class="dots"><i></i><i class="on"></i><i></i><i></i><i></i></div>
+  <div class="swipe">Swipe ➜</div>
+</section>
+
+<section class="slide s45" id="ig-a3-how" data-size="1080x1350">
+  <div class="logo" style="left:64px;top:60px;font-size:36px"><svg width="48" height="44"><use href="#sprout"/></svg><span>ube<span class="w">wise</span></span></div>
+  <h1 style="position:absolute;left:64px;top:170px;font-size:84px">How the 8% <span class="y">actually</span> works</h1>
+  <div style="position:absolute;left:64px;right:64px;top:420px">
+    <div class="step"><div class="n">1</div><div class="t">Add up ALL your income so far this year<small>Hindi lang this quarter: cumulative!</small></div></div>
+    <div class="step"><div class="n">2</div><div class="t">Minus ₱250,000<small>If you're purely self-employed</small></div></div>
+    <div class="step"><div class="n">3</div><div class="t">× 8%<small>That's your tax due so far</small></div></div>
+    <div class="step"><div class="n">4</div><div class="t">Minus Form 2307 + earlier payments<small>= what you pay this quarter 🎉</small></div></div>
+  </div>
+  <div class="dots"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+  <div class="swipe">Swipe ➜</div>
+</section>
+
+<section class="slide s45 light" id="ig-a4-product" data-size="1080x1350">
+  <div class="logo" style="left:64px;top:60px;font-size:36px;color:var(--black)"><svg width="48" height="44"><use href="#sproutP"/></svg><span><span style="color:var(--ube)">ube</span>wise</span></div>
+  <h2 style="position:absolute;left:64px;top:170px;font-size:84px">O hayaan mong <span class="c">i-compute</span> ng tracker 😉</h2>
+  <div class="card" style="left:64px;top:430px;width:952px;transform:rotate(-1.5deg)"><img src="../screens/dashboard-filtered.png"></div>
+  <div class="bubble b-down" style="left:90px;top:1040px;font-size:34px">Type mo lang ang bayad sa'yo. Tapos na! ✨</div>
+  <div class="dots"><i></i><i></i><i></i><i class="on"></i><i></i></div>
+  <div class="swipe">Swipe ➜</div>
+</section>
+
+<section class="slide s45" id="ig-a5-cta" data-size="1080x1350">
+  <div class="blob" style="width:520px;height:520px;background:var(--yellow);left:-200px;bottom:-200px"></div>
+  <div class="logo" style="left:64px;top:60px;font-size:42px"><svg width="56" height="52"><use href="#sprout"/></svg><span>ube<span class="w">wise</span></span></div>
+  <h1 style="position:absolute;left:64px;top:200px;font-size:96px">Freelancer Income +<br><span class="y">BIR 8% Tax Tracker</span></h1>
+  <ul style="position:absolute;left:68px;top:480px;list-style:none;font-size:38px;color:#fff;line-height:1.9;font-weight:600">
+    <li>✅ 1701Q &amp; 1701A computed</li><li>✅ Form 2307 + USD → ₱</li><li>✅ 8% vs graduated</li><li>✅ One-page PDF report</li><li>✅ Excel + Google Sheets</li>
+  </ul>
+  <div style="position:absolute;right:64px;top:520px;background:var(--coral);color:#fff;border-radius:34px;padding:26px 40px;text-align:center;transform:rotate(4deg)">
+    <div class="fred" style="font-size:30px;font-weight:600">Launch price</div>
+    <div class="price" style="font-size:96px;line-height:1">₱349</div>
+    <div style="font-size:24px;text-decoration:line-through;opacity:.85">₱499</div></div>
+  <div style="position:absolute;left:64px;right:64px;bottom:150px;background:#fff;border-radius:30px;padding:30px 40px;display:flex;align-items:center;gap:26px">
+    <svg width="130" height="122"><use href="#buddyO"/></svg>
+    <div><div class="fred" style="font-size:44px;font-weight:700;color:var(--ube)">Link in bio 💜</div>
+      <div style="font-size:28px">Comment <b>"TAX"</b> and we'll send you the link!</div></div>
+  </div>
+  <div class="dots"><i></i><i></i><i></i><i></i><i class="on"></i></div>
+</section>
+
+<!-- ============ IG CAROUSEL B: "Deadlines cheat sheet" (save-worthy) ============ -->
+<section class="slide s45 light" id="ig-b1-deadlines" data-size="1080x1350">
+  <div class="logo" style="left:64px;top:60px;font-size:36px;color:var(--black)"><svg width="48" height="44"><use href="#sproutP"/></svg><span><span style="color:var(--ube)">ube</span>wise</span></div>
+  <div style="position:absolute;left:64px;top:160px"><span class="badge" style="background:var(--coral);color:#fff;font-size:30px">📌 SAVE THIS</span></div>
+  <h2 style="position:absolute;left:64px;top:250px;font-size:90px">BIR deadlines for freelancers</h2>
+  <div style="position:absolute;left:64px;right:64px;top:520px;display:grid;gap:22px">
+    <div style="background:#fff;border-radius:26px;padding:28px 36px;display:flex;justify-content:space-between;align-items:center"><span class="fred" style="font-size:44px;font-weight:700;color:var(--ube)">Q1 · 1701Q</span><span class="fred" style="font-size:48px;font-weight:700">May 15</span></div>
+    <div style="background:#fff;border-radius:26px;padding:28px 36px;display:flex;justify-content:space-between;align-items:center"><span class="fred" style="font-size:44px;font-weight:700;color:var(--ube)">Q2 · 1701Q</span><span class="fred" style="font-size:48px;font-weight:700">Aug 15</span></div>
+    <div style="background:#fff;border-radius:26px;padding:28px 36px;display:flex;justify-content:space-between;align-items:center"><span class="fred" style="font-size:44px;font-weight:700;color:var(--ube)">Q3 · 1701Q</span><span class="fred" style="font-size:48px;font-weight:700">Nov 15</span></div>
+    <div style="background:var(--yellow);border-radius:26px;padding:28px 36px;display:flex;justify-content:space-between;align-items:center"><span class="fred" style="font-size:44px;font-weight:700;color:var(--ube)">Annual · 1701A</span><span class="fred" style="font-size:48px;font-weight:700">Apr 15</span></div>
+  </div>
+  <p style="position:absolute;left:64px;right:64px;top:1080px;font-size:26px;color:#555">If it falls on a weekend or holiday, it usually moves to the next working day. Always check BIR announcements.</p>
+  <div class="swipe">Swipe ➜</div>
+</section>
+
+<section class="slide s45" id="ig-b2-tip" data-size="1080x1350">
+  <div class="logo" style="left:64px;top:60px;font-size:36px"><svg width="48" height="44"><use href="#sprout"/></svg><span>ube<span class="w">wise</span></span></div>
+  <h1 style="position:absolute;left:64px;top:200px;font-size:88px">⚠️ The one rule people <span class="y">forget:</span></h1>
+  <div style="position:absolute;left:64px;right:64px;top:520px;background:#fff;border-radius:34px;padding:50px">
+    <div class="fred" style="font-size:56px;font-weight:700;color:var(--ube);line-height:1.15">Choose the 8% option in your <span class="c">Q1</span> return.</div>
+    <div style="font-size:32px;margin-top:24px;line-height:1.45">If you miss it, you're on graduated rates for the whole year. Mark your calendar for May 15! 🗓️</div>
+  </div>
+  <div style="position:absolute;left:64px;right:64px;bottom:120px;display:flex;align-items:center;gap:24px">
+    <svg width="160" height="150"><use href="#buddyO"/></svg>
+    <div style="color:#fff;font-size:32px;line-height:1.4">Our tracker reminds you of every deadline.<br><b class="y">Link in bio 💜</b></div>
+  </div>
+</section>
+
+<!-- ============ STORY / REELS / TIKTOK COVERS (1080x1920) ============ -->
+<section class="slide s916" id="story-01-launch" data-size="1080x1920">
+  <div class="blob" style="width:900px;height:900px;background:#7B4BB7;right:-380px;top:-300px"></div>
+  <div class="blob" style="width:420px;height:420px;background:var(--yellow);left:-160px;bottom:220px"></div>
+  <div class="logo" style="left:70px;top:150px;font-size:50px"><svg width="66" height="62"><use href="#sprout"/></svg><span>ube<span class="w">wise</span></span></div>
+  <div style="position:absolute;left:70px;top:300px"><span class="badge" style="background:var(--coral);color:#fff;font-size:40px">🚀 NEW!</span></div>
+  <h1 style="position:absolute;left:70px;top:420px;font-size:128px">BIR 8%<br><span class="y">Tax Tracker</span></h1>
+  <p style="position:absolute;left:74px;top:740px;font-size:44px;color:#fff;width:880px;line-height:1.35">For Filipino freelancers. Know your 1701Q in seconds.</p>
+  <div class="card" style="left:70px;top:930px;width:940px;transform:rotate(-2deg)"><img src="../screens/dashboard.png"></div>
+  <svg style="position:absolute;right:70px;bottom:300px" width="300" height="282"><use href="#buddyO"/></svg>
+  <div style="position:absolute;left:70px;right:70px;bottom:120px;background:#fff;border-radius:999px;padding:30px;text-align:center" class="fred"><span style="font-size:48px;font-weight:700;color:var(--ube)">₱349 · Link in bio 💜</span></div>
+</section>
+
+<section class="slide s916 light" id="tiktok-01-cover" data-size="1080x1920">
+  <div class="logo" style="left:70px;top:150px;font-size:44px;color:var(--black)"><svg width="58" height="54"><use href="#sproutP"/></svg><span><span style="color:var(--ube)">ube</span>wise</span></div>
+  <h2 style="position:absolute;left:70px;top:340px;font-size:130px">Paano i-compute ang <span class="c">8% tax</span> mo</h2>
+  <div style="position:absolute;left:70px;top:860px"><span class="badge" style="background:var(--yellow);font-size:52px">in 30 seconds ⏱️</span></div>
+  <svg style="position:absolute;left:50%;margin-left:-260px;top:1080px" width="520" height="490"><use href="#buddyO"/></svg>
+  <p style="position:absolute;left:70px;right:70px;bottom:160px;text-align:center;font-size:36px;color:var(--ube)" class="fred">#FreelancerPH #BIRTax #8PercentTax</p>
+</section>
+
+<section class="slide s916" id="tiktok-02-cover" data-size="1080x1920">
+  <div class="blob" style="width:900px;height:900px;background:#7B4BB7;left:-300px;bottom:-300px"></div>
+  <div class="logo" style="left:70px;top:150px;font-size:44px"><svg width="58" height="54"><use href="#sprout"/></svg><span>ube<span class="w">wise</span></span></div>
+  <h1 style="position:absolute;left:70px;top:340px;font-size:120px">POV: Nov 15<br>na bukas <span class="y">😱</span></h1>
+  <p style="position:absolute;left:74px;top:700px;font-size:48px;color:#fff;width:900px;line-height:1.35">…pero chill ka lang kasi may tracker ka. 😌</p>
+  <div class="card" style="left:70px;top:930px;width:940px;transform:rotate(2deg)"><img src="../screens/quarterly.png"></div>
+  <svg style="position:absolute;right:80px;bottom:200px" width="320" height="300"><use href="#buddyO"/></svg>
+</section>
+
+</body>
+</html>

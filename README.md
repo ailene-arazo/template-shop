@@ -10,7 +10,7 @@ Where we keep every side-business idea, decision, and plan, so nothing gets lost
 | [DECISIONS.md](DECISIONS.md) | Log of every decision: what we chose, when, and why. Newest at the top. |
 | [ideas/README.md](ideas/README.md) | Index of all ideas and their status. |
 | [ideas/_template.md](ideas/_template.md) | Copy this file to add a new idea. |
-| [ideas/template-shop/](ideas/template-shop/) | The active business: plan and product backlog. |
+| [ideas/template-shop/](ideas/template-shop/) | The active business: plan, product backlog, [marketing plan](ideas/template-shop/marketing-plan.md), and [products](ideas/template-shop/products/). |
 | [branding/ubewise-brand-guide.md](branding/ubewise-brand-guide.md) | **Ubewise** brand guide (also as [PDF](branding/ubewise-brand-guide.pdf)). The PDF is generated from `branding/source/`. |
 | [branding/name-research.md](branding/name-research.md) | All the names we considered and their availability checks. |
 
