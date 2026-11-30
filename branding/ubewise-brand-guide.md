@@ -68,6 +68,20 @@ Ubewise
 
 *The logo will be made in Canva (free) once this guide is approved.*
 
+### Alternative logo concepts (pending choice)
+See [ubewise-logo-concepts.pdf](ubewise-logo-concepts.pdf) for visuals of each concept at full size and at 24 px.
+
+| Concept | Idea | Best use |
+|---|---|---|
+| A · Ube Arrow | Ube shape + upward leaf arrow (the current draft above) | Can look like an onion when small |
+| **B · Check-u** ⭐ | The letter "u" drawn as a check mark + yellow sparkle = "done, sorted, a win" | **Main logo + app icon** |
+| **C · Ube Buddy** ⭐ | A smiling ube character with leafy hair | **Mascot** for listings, guides, and social posts |
+| D · Smart Ube | An ube made of spreadsheet cells | Tied too closely to templates |
+| E · Growth Ube | Rising bars topped with a leaf | Strong, but looks like many finance logos |
+| F · Sweet Sticker | Stacked "ube / wise" badge | Hard to read when small |
+
+**Recommendation:** B as the logo and C as the mascot.
+
 ---
 
 ## 6. Color palette

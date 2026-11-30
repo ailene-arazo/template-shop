@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ubewise Logo Concepts</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  :root{--ube:#6B3FA0;--ubeL:#E6D9F5;--yellow:#ECE21C;--coral:#EC532B;--pink:#F4C2D0;--teal:#80CEC3;--black:#121212}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Poppins,Arial,sans-serif;color:var(--black);font-size:8.5pt;line-height:1.4;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page{width:297mm;height:210mm;padding:11mm 13mm;position:relative;page-break-after:always;overflow:hidden}
+  .page:last-child{page-break-after:auto}
+  h1{font-family:Fredoka;font-size:20pt;color:var(--ube)}
+  .sub{font-size:9pt;color:#555;margin-bottom:4mm}
+  .draft{position:absolute;top:9mm;right:13mm;background:var(--coral);color:#fff;font-family:Fredoka;font-weight:700;padding:1.2mm 4mm;border-radius:10mm;font-size:9pt}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
+  .card{border:1px solid var(--ubeL);border-radius:4mm;padding:3.5mm;display:flex;flex-direction:column}
+  .card.pick{border:2px solid var(--yellow);box-shadow:0 0 0 1.2mm #FBF7C9}
+  .art{display:flex;align-items:center;gap:3mm;background:#FBF9FE;border-radius:3mm;padding:2mm 3mm;height:34mm}
+  .wm{font-family:Fredoka;font-weight:700;font-size:22pt;letter-spacing:-.5px}
+  .wm .u{color:var(--ube)}
+  .smalls{margin-left:auto;display:flex;flex-direction:column;align-items:center;gap:1.5mm}
+  .smalls .on{background:var(--ube);border-radius:2mm;padding:1.2mm;display:flex}
+  .smalls small{font-size:6pt;color:#888}
+  .name{font-family:Fredoka;font-weight:600;font-size:12pt;color:var(--ube);margin-top:2.5mm}
+  .name .tag{font-family:Poppins;font-size:7pt;background:var(--yellow);color:var(--black);padding:.3mm 2mm;border-radius:10mm;vertical-align:middle;margin-left:1mm}
+  .idea{margin:1mm 0 1.5mm}
+  .pc{display:grid;grid-template-columns:1fr 1fr;gap:2mm;font-size:7.6pt}
+  .pc div{border-radius:2mm;padding:1.5mm 2mm}
+  .pro{background:#E9F7F5}.con{background:#FDECE7}
+  .row{display:flex;gap:6mm;align-items:stretch}
+  .box{border-radius:4mm;padding:5mm;flex:1}
+  h2{font-family:Fredoka;color:var(--ube);font-size:14pt;margin-bottom:2mm}
+  .lbl{font-size:7.5pt;color:#777;text-align:center;margin-top:1.5mm}
+</style>
+</head>
+<body>
+
+<!-- reusable symbols -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- A: Ube Arrow (current) -->
+    <symbol id="A" viewBox="0 0 200 200">
+      <ellipse cx="100" cy="122" rx="62" ry="48" fill="#6B3FA0"/>
+      <ellipse cx="80" cy="110" rx="14" ry="9" fill="#B794E0" opacity=".6"/>
+      <path d="M100 74 L100 30 M84 46 L100 28 L116 46" stroke="#ECE21C" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <!-- B: Check-u -->
+    <symbol id="B" viewBox="0 0 200 200">
+      <path d="M48 72 L48 112 Q48 160 94 160 Q132 160 143 118 L163 48" stroke="#6B3FA0" stroke-width="28" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M170 0 Q170 22 192 22 Q170 22 170 44 Q170 22 148 22 Q170 22 170 0Z" fill="#ECE21C" transform="translate(-6 6)"/>
+    </symbol>
+    <!-- C: Ube Buddy mascot -->
+    <symbol id="C" viewBox="0 0 200 200">
+      <path d="M100 70 Q84 38 60 42 Q70 68 100 70Z" fill="#80CEC3"/>
+      <path d="M100 70 Q118 34 144 38 Q130 68 100 70Z" fill="#5FB8AC"/>
+      <ellipse cx="100" cy="122" rx="66" ry="54" fill="#6B3FA0"/>
+      <circle cx="78" cy="114" r="10" fill="#fff"/><circle cx="80" cy="116" r="5.5" fill="#121212"/>
+      <circle cx="122" cy="114" r="10" fill="#fff"/><circle cx="124" cy="116" r="5.5" fill="#121212"/>
+      <path d="M82 138 Q100 156 118 138" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <circle cx="62" cy="136" r="8" fill="#F4C2D0" opacity=".85"/><circle cx="138" cy="136" r="8" fill="#F4C2D0" opacity=".85"/>
+    </symbol>
+    <!-- D: Smart Ube (spreadsheet cells) -->
+    <symbol id="D" viewBox="0 0 200 200">
+      <clipPath id="dclip"><ellipse cx="100" cy="120" rx="66" ry="54"/></clipPath>
+      <path d="M100 66 Q90 36 68 34 Q74 60 100 66Z" fill="#80CEC3"/>
+      <g clip-path="url(#dclip)">
+        <rect x="0" y="0" width="200" height="200" fill="#6B3FA0"/>
+        <rect x="120" y="60" width="60" height="40" fill="#ECE21C"/>
+        <path d="M0 100 H200 M0 136 H200 M80 0 V200 M120 0 V200" stroke="#fff" stroke-width="6"/>
+      </g>
+    </symbol>
+    <!-- E: Growth Ube (rising bars + leaf) -->
+    <symbol id="E" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="88" fill="#6B3FA0"/>
+      <rect x="48" y="112" width="26" height="44" rx="9" fill="#fff"/>
+      <rect x="87" y="86" width="26" height="70" rx="9" fill="#fff"/>
+      <rect x="126" y="62" width="26" height="94" rx="9" fill="#ECE21C"/>
+      <path d="M139 62 Q130 34 108 32 Q114 56 139 62Z" fill="#80CEC3"/>
+      <path d="M139 62 Q150 32 172 34 Q164 58 139 62Z" fill="#5FB8AC"/>
+    </symbol>
+    <!-- F: Sweet Sticker (stacked wordmark badge) -->
+    <symbol id="F" viewBox="0 0 200 200">
+      <rect x="14" y="30" width="172" height="140" rx="38" fill="#6B3FA0"/>
+      <text x="100" y="96" font-family="Fredoka,Arial" font-weight="700" font-size="60" fill="#fff" text-anchor="middle">ube</text>
+      <text x="100" y="152" font-family="Fredoka,Arial" font-weight="700" font-size="52" fill="#ECE21C" text-anchor="middle">wise</text>
+      <path d="M170 0 Q170 18 188 18 Q170 18 170 36 Q170 18 152 18 Q170 18 170 0Z" fill="#ECE21C" transform="translate(0 14)"/>
+    </symbol>
+    <!-- white versions for dark backgrounds -->
+    <symbol id="Bw" viewBox="0 0 200 200">
+      <path d="M48 72 L48 112 Q48 160 94 160 Q132 160 143 118 L163 48" stroke="#fff" stroke-width="28" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M170 0 Q170 22 192 22 Q170 22 170 44 Q170 22 148 22 Q170 22 170 0Z" fill="#ECE21C" transform="translate(-6 6)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- PAGE 1: six concepts -->
+<section class="page">
+  <div class="draft">CONCEPTS · PICK ONE</div>
+  <h1>Ubewise logo concepts</h1>
+  <div class="sub">Six directions. Each shows the full logo, the icon on white and on purple, and a tiny 24 px version, so you can see how it looks as an Etsy avatar or app icon.</div>
+  <div class="grid">
+
+    <div class="card">
+      <div class="art"><svg width="86" height="86"><use href="#A"/></svg><div class="wm"><span class="u">ube</span>wise</div>
+        <div class="smalls"><svg width="34" height="34"><use href="#A"/></svg><svg width="24" height="24"><use href="#A"/></svg><small>24px</small></div></div>
+      <div class="name">A · Ube Arrow <span class="tag" style="background:var(--ubeL)">current</span></div>
+      <div class="idea">An ube shape with a leaf that forms an upward arrow: growth and "you can".</div>
+      <div class="pc"><div class="pro">✅ Simple, shows ube<br>✅ The arrow means growth</div><div class="con">❌ Can look like an onion or a bomb when small</div></div>
+    </div>
+
+    <div class="card pick">
+      <div class="art"><svg width="86" height="86"><use href="#B"/></svg><div class="wm"><span class="u">ube</span>wise</div>
+        <div class="smalls"><span class="on"><svg width="30" height="30"><use href="#Bw"/></svg></span><svg width="24" height="24"><use href="#B"/></svg><small>24px</small></div></div>
+      <div class="name">B · Check-u <span class="tag">⭐ main logo</span></div>
+      <div class="idea">The letter "u" is drawn as a <b>check mark</b>: done, sorted, a win. A yellow sparkle adds the "sweet" part.</div>
+      <div class="pc"><div class="pro">✅ Clear at any size<br>✅ Perfect app icon for the future SaaS<br>✅ Easy to remember</div><div class="con">❌ Doesn't show ube by itself (the name and purple do that)</div></div>
+    </div>
+
+    <div class="card pick">
+      <div class="art"><svg width="86" height="86"><use href="#C"/></svg><div class="wm"><span class="u">ube</span>wise</div>
+        <div class="smalls"><svg width="34" height="34"><use href="#C"/></svg><svg width="24" height="24"><use href="#C"/></svg><small>24px</small></div></div>
+      <div class="name">C · Ube Buddy <span class="tag">⭐ mascot</span></div>
+      <div class="idea">A cute, smiling ube character with leafy hair. It can celebrate, wave, or think in listing images.</div>
+      <div class="pc"><div class="pro">✅ Very cheerful and Etsy-friendly<br>✅ Memorable and very shareable</div><div class="con">❌ Too playful for a payroll or tax app as the main logo</div></div>
+    </div>
+
+    <div class="card">
+      <div class="art"><svg width="86" height="86"><use href="#D"/></svg><div class="wm"><span class="u">ube</span>wise</div>
+        <div class="smalls"><svg width="34" height="34"><use href="#D"/></svg><svg width="24" height="24"><use href="#D"/></svg><small>24px</small></div></div>
+      <div class="name">D · Smart Ube</div>
+      <div class="idea">An ube made of <b>spreadsheet cells</b>, with one yellow highlighted cell, so it shows exactly what we sell.</div>
+      <div class="pc"><div class="pro">✅ Tells the story instantly<br>✅ Clever ube + tools mix</div><div class="con">❌ Lines get busy at tiny sizes<br>❌ Too tied to spreadsheets for the SaaS</div></div>
+    </div>
+
+    <div class="card">
+      <div class="art"><svg width="86" height="86"><use href="#E"/></svg><div class="wm"><span class="u">ube</span>wise</div>
+        <div class="smalls"><svg width="34" height="34"><use href="#E"/></svg><svg width="24" height="24"><use href="#E"/></svg><small>24px</small></div></div>
+      <div class="name">E · Growth Ube</div>
+      <div class="idea">Rising bars topped with an ube leaf: <b>money and progress growing</b>.</div>
+      <div class="pc"><div class="pro">✅ Strong for finance and SaaS<br>✅ Clear at small sizes</div><div class="con">❌ Looks like many finance logos<br>❌ Less playful</div></div>
+    </div>
+
+    <div class="card">
+      <div class="art"><svg width="86" height="86"><use href="#F"/></svg><div class="wm" style="font-size:13pt;color:#777;font-family:Poppins;font-weight:500">(the badge is the logo)</div>
+        <div class="smalls"><svg width="34" height="34"><use href="#F"/></svg><svg width="24" height="24"><use href="#F"/></svg><small>24px</small></div></div>
+      <div class="name">F · Sweet Sticker</div>
+      <div class="idea">A bold, stacked wordmark badge, like a dessert-shop sticker.</div>
+      <div class="pc"><div class="pro">✅ Bold, fun, great shop avatar<br>✅ Easy to make in Canva</div><div class="con">❌ Text is hard to read at 24 px<br>❌ No symbol for future apps</div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PAGE 2: recommended combo -->
+<section class="page">
+  <div class="draft">RECOMMENDATION</div>
+  <h1>Recommended: B (Check-u) as the logo + C (Ube Buddy) as the mascot</h1>
+  <div class="sub">Many friendly brands pair a simple logo with a cute mascot: the logo builds trust, and the mascot brings joy.</div>
+
+  <div class="row" style="margin-top:3mm">
+    <div class="box" style="background:#fff;border:1px solid var(--ubeL);display:flex;flex-direction:column;align-items:center;justify-content:center">
+      <div style="display:flex;align-items:center;gap:3mm"><svg width="110" height="110"><use href="#B"/></svg><div class="wm" style="font-size:40pt"><span class="u">ube</span>wise</div></div>
+      <div class="lbl">Main logo on white</div>
+    </div>
+    <div class="box" style="background:var(--ube);display:flex;flex-direction:column;align-items:center;justify-content:center">
+      <div style="display:flex;align-items:center;gap:3mm"><svg width="110" height="110"><use href="#Bw"/></svg><div class="wm" style="font-size:40pt;color:#fff">ube<span style="color:var(--yellow)">wise</span></div></div>
+      <div class="lbl" style="color:#E6D9F5">Reversed on Ube Purple</div>
+    </div>
+  </div>
+
+  <div class="row" style="margin-top:6mm">
+    <div class="box" style="background:#FBF9FE;flex:.8;text-align:center">
+      <h2>Shop avatar & app icon</h2>
+      <div style="display:flex;justify-content:center;align-items:flex-end;gap:6mm;margin-top:3mm">
+        <div><div style="width:30mm;height:30mm;border-radius:50%;background:var(--ube);display:flex;align-items:center;justify-content:center"><svg width="80" height="80"><use href="#Bw"/></svg></div><div class="lbl">Etsy / Gumroad</div></div>
+        <div><div style="width:22mm;height:22mm;border-radius:5mm;background:var(--ube);display:flex;align-items:center;justify-content:center"><svg width="58" height="58"><use href="#Bw"/></svg></div><div class="lbl">Ubewise Payroll app</div></div>
+        <div><div style="width:9mm;height:9mm;border-radius:2mm;background:var(--ube);display:flex;align-items:center;justify-content:center"><svg width="24" height="24"><use href="#Bw"/></svg></div><div class="lbl">Browser tab</div></div>
+      </div>
+    </div>
+    <div class="box" style="background:var(--pink);position:relative;flex:1.2">
+      <h2>Ube Buddy in a listing image</h2>
+      <div style="display:flex;align-items:center;gap:4mm">
+        <svg width="140" height="140"><use href="#C"/></svg>
+        <div>
+          <div style="background:#fff;border-radius:5mm;padding:3mm 5mm;font-family:Fredoka;font-weight:600;font-size:16pt;color:var(--ube);position:relative">Debt paid off? Sweet win! 🎉</div>
+          <div style="margin-top:3mm;font-size:9pt">The mascot appears on listing images, buyer guides, thank-you messages, and social posts, but <b>not</b> as the main logo.</div>
+          <div style="margin-top:2mm"><span style="background:var(--yellow);font-family:Fredoka;font-weight:600;padding:1mm 4mm;border-radius:10mm">✨ Instant download</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="box" style="background:var(--ubeL);margin-top:6mm;font-size:9.5pt">
+    <b>Why this combo:</b> the <b>Check-u</b> stays clear at every size and feels trustworthy for the future payroll and tax apps. The <b>Ube Buddy</b> brings the cheerful, Filipino, "sweet win" personality that makes Etsy buyers smile and remember you.
+    &nbsp;<b>Next:</b> pick a concept (or a combo), then recreate it cleanly in Canva.
+  </div>
+</section>
+</body>
+</html>
