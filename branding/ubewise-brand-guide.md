@@ -1,6 +1,6 @@
 # Ubewise Brand Guide
 
-**Version:** 0.1 DRAFT, for owner approval · **Date:** 2026-11-30
+**Version:** 0.2 DRAFT, for owner approval (logo chosen) · **Date:** 2026-11-30
 **Companion PDF:** [ubewise-brand-guide.pdf](ubewise-brand-guide.pdf)
 
 ---
@@ -54,33 +54,21 @@ Ubewise
 
 ---
 
-## 5. Logo direction
+## 5. Logo & mascot ✅ chosen
 
 | Element | Description |
 |---|---|
-| **Wordmark** | "ubewise" in lowercase rounded bold letters (Fredoka). **"ube"** in Ube Purple and **"wise"** in Jet Black |
-| **Symbol** | A simple **ube shape** (a rounded purple oval with a small leaf) whose leaf forms a **yellow upward arrow** (growth + "you can") |
-| **App/shop icon** | A purple circle with a white lowercase **"u"** and a small yellow sparkle |
-| **Clear space** | Leave empty space around the logo at least as wide as the letter "u" |
+| **Main logo: "Sprout-u"** | A bold rounded **"u"** in Ube Purple, sprouting **two teal leaves**, the same leaves as Ube Buddy's hair. Meaning: growth, freshness, and "you" |
+| **Wordmark** | "ubewise" in lowercase Fredoka Bold. **"ube"** in Ube Purple and **"wise"** in Jet Black (or yellow on purple) |
+| **App/shop icon** | A white Sprout-u on an Ube Purple circle (Etsy/Gumroad) or rounded square (apps) |
+| **Mascot: "Ube Buddy"** | A smiling purple ube with leafy teal hair and pink cheeks. Used on listing images, buyer guides, thank-you messages, and social posts. **Not** used as the main logo |
+| **Clear space** | Leave empty space around the logo at least as wide as the "u" stroke |
 | **Minimum size** | 24 px tall (digital) |
 
-**Don't:** stretch the logo, put it on busy photos, change its colors, or put purple text on purple backgrounds.
+**Don't:** stretch the logo, put it on busy photos, change the colors, or put the purple logo on a purple background (use the white version instead).
 
-*The logo will be made in Canva (free) once this guide is approved.*
-
-### Alternative logo concepts (pending choice)
-See [ubewise-logo-concepts.pdf](ubewise-logo-concepts.pdf) for visuals of each concept at full size and at 24 px.
-
-| Concept | Idea | Best use |
-|---|---|---|
-| A · Ube Arrow | Ube shape + upward leaf arrow (the current draft above) | Can look like an onion when small |
-| **B · Check-u** ⭐ | The letter "u" drawn as a check mark + yellow sparkle = "done, sorted, a win" | **Main logo + app icon** |
-| **C · Ube Buddy** ⭐ | A smiling ube character with leafy hair | **Mascot** for listings, guides, and social posts |
-| D · Smart Ube | An ube made of spreadsheet cells | Tied too closely to templates |
-| E · Growth Ube | Rising bars topped with a leaf | Strong, but looks like many finance logos |
-| F · Sweet Sticker | Stacked "ube / wise" badge | Hard to read when small |
-
-**Recommendation:** B as the logo and C as the mascot.
+**Files:** [branding/logo/](logo/) has SVG + PNG versions. The SVGs are first drafts and can be imported into Canva or Figma to polish.
+**Concept history:** [round 1](ubewise-logo-concepts.pdf) (A–F) · [round 2](ubewise-logo-concepts-v2.pdf) (G–L). Chosen: **H · Sprout-u** + **C · Ube Buddy**.
 
 ---
 
@@ -176,6 +164,6 @@ Ube Purple is new. It makes the name instantly recognizable. Your six original c
 - [ ] Colors: add Ube Purple + Ube Light to the palette
 - [ ] Fonts: Fredoka + Poppins
 - [ ] Voice and tone
-- [ ] Logo direction (ube symbol with an upward leaf)
+- [x] Logo: **Sprout-u** + mascot **Ube Buddy** (chosen 2026-11-30)
 
 **Changes requested:**

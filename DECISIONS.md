@@ -4,6 +4,16 @@ Newest first. Each entry records what we decided, why, and the alternatives we c
 
 ---
 
+## D-005: Logo is "Sprout-u", mascot is "Ube Buddy"
+**Date:** 2026-11-30 · **Files:** [branding/logo/](branding/logo/) · [brand guide](branding/ubewise-brand-guide.md)
+
+- **Decision:** The main logo is **H · Sprout-u**, a purple "u" sprouting two teal leaves. The mascot is **C · Ube Buddy**, a smiling ube with the same leaves as hair.
+- **Why:** The shared leaves make the logo and mascot one family. The logo stays clear at 24 px and is serious enough for future SaaS apps, while the mascot brings cheer to Etsy listings.
+- **Alternatives:** 11 other concepts across [round 1](branding/ubewise-logo-concepts.pdf) and [round 2](branding/ubewise-logo-concepts-v2.pdf).
+- **Next:** Trademark search, claim ubewise.com and handles, then polish the logo in Canva or Figma.
+
+---
+
 ## D-004: Brand name is Ubewise (draft guide awaiting approval)
 **Date:** 2026-11-30 · **Details:** [branding/ubewise-brand-guide.md](branding/ubewise-brand-guide.md) · [PDF](branding/ubewise-brand-guide.pdf)
 

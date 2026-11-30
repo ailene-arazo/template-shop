@@ -5,3 +5,5 @@ desktop.ini
 .vscode/
 # Office lock files
 ~$*
+*.tmp.pdf
+*.tmp.png
