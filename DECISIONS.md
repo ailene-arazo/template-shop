@@ -1,0 +1,24 @@
+# Decision Log
+
+Newest first. Each entry records what we decided, why, and the alternatives we considered.
+
+---
+
+## D-002: Start with two product lines (international + Philippines)
+**Date:** 2026-11-30 · **Idea:** [template-shop](ideas/template-shop/plan.md)
+
+- **Decision:** Sell USD templates on Etsy and Gumroad, and PHP templates paid through GCash.
+- **Why:** International buyers pay more per sale. Few sellers offer PH-specific tools (SSS/PhilHealth/Pag-IBIG, BIR 8%).
+- **Next:** Pick the first product to build. Suggestions are #1 (debt payoff planner) or #7 (BIR tax tracker).
+
+---
+
+## D-001: Choose a digital template shop as the main business
+**Date:** 2026-11-30 · **Idea:** [template-shop](ideas/template-shop/plan.md)
+
+- **Decision:** Build a faceless shop selling Excel/Google Sheets templates.
+- **Why:** You build each product once and it sells for years. Marketplace search brings buyers, there's no face or outreach, it uses my spreadsheet skills, and it costs about ₱0–300 to start.
+- **Alternatives considered:**
+  - [VA/admin agency](ideas/va-agency.md): **Parked**. It's fast money, but clients need steady attention.
+  - [Faceless content/affiliate](ideas/faceless-content.md): **Rejected**. It needs consistent posting and takes 12–24 months, with uncertain results.
+  - [Micro-SaaS tool](ideas/micro-saas.md): **Future**. Possible Phase 3 upgrade built on the template shop.
