@@ -4,12 +4,22 @@ Newest first. Each entry records what we decided, why, and the alternatives we c
 
 ---
 
+## D-004: Brand name is Ubewise (draft guide awaiting approval)
+**Date:** 2026-11-30 · **Details:** [branding/ubewise-brand-guide.md](branding/ubewise-brand-guide.md) · [PDF](branding/ubewise-brand-guide.pdf)
+
+- **Decision:** Name the master brand **Ubewise**, with products named "Ubewise Sheets" and later "Ubewise Payroll".
+- **Why:** It's catchy internationally (ube is popular worldwide), proudly Filipino, cheerful and smart, and ubewise.com and the Gumroad handle were free.
+- **Alternatives considered:** Kaya Co. (handles taken), Yaywise, Kayawise, Sinagly, Galing & Co., Sinag Studio. See [name-research.md](branding/name-research.md).
+- **Status:** Brand guide v0.1 is **awaiting owner approval**. Trademark check still needed.
+
+---
+
 ## D-003: One master brand for templates + future SaaS (draft)
 **Date:** 2026-11-30 · **Details:** [branding/brand-guide.md](branding/brand-guide.md)
 
 - **Decision:** Use one broad master brand with named products underneath (e.g. "Kaya Sheets", "Kaya Payroll"). Feel: cheerful & empowering. Name style: English with a Filipino touch. Palette: yellow, coral, pink, teal, cobalt, black.
 - **Why:** The templates and the SaaS serve the same customers, there's one brand to run, trust carries over, and it costs less.
-- **Status:** Name **pending**. Kaya Co. is recommended, but availability isn't checked yet.
+- **Status:** Name chosen in D-004 (**Ubewise**).
 - **Alternatives:** Separate brands. Use only if the SaaS serves a very different audience or will be sold separately.
 
 ---

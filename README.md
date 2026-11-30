@@ -11,7 +11,8 @@ Where we keep every side-business idea, decision, and plan, so nothing gets lost
 | [ideas/README.md](ideas/README.md) | Index of all ideas and their status. |
 | [ideas/_template.md](ideas/_template.md) | Copy this file to add a new idea. |
 | [ideas/template-shop/](ideas/template-shop/) | The active business: plan and product backlog. |
-| [branding/brand-guide.md](branding/brand-guide.md) | Brand name, voice, colors, fonts, logo (draft). |
+| [branding/ubewise-brand-guide.md](branding/ubewise-brand-guide.md) | **Ubewise** brand guide (also as [PDF](branding/ubewise-brand-guide.pdf)). The PDF is generated from `branding/source/`. |
+| [branding/name-research.md](branding/name-research.md) | All the names we considered and their availability checks. |
 
 ## Adding a new idea
 1. Copy `ideas/_template.md` to `ideas/<short-name>.md` and fill it in.

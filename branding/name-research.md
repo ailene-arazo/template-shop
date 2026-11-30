@@ -1,4 +1,7 @@
-# Brand Guide (DRAFT v0.1)
+# Name Research (history)
+
+> Final choice: **Ubewise**. See [ubewise-brand-guide.md](ubewise-brand-guide.md).
+
 
 **Status:** Draft. The owner chose **Kaya Co.** on 2026-11-30. Availability check results are at the bottom of this page.
 **Created:** 2026-11-30 · Decision: [D-003](../DECISIONS.md)

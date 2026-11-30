@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ubewise Brand Guide v0.1</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  :root{
+    --ube:#6B3FA0; --ubeL:#E6D9F5; --yellow:#ECE21C; --coral:#EC532B;
+    --pink:#F4C2D0; --teal:#80CEC3; --cobalt:#198BD6; --black:#121212;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Poppins,Segoe UI,Arial,sans-serif;color:var(--black);font-size:10.5pt;line-height:1.5;
+       -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page{width:210mm;height:297mm;padding:18mm 18mm 16mm;position:relative;page-break-after:always;overflow:hidden}
+  .page:last-child{page-break-after:auto}
+  h1,h2,h3,.fred{font-family:Fredoka,Segoe UI,Arial,sans-serif}
+  h2{font-size:24pt;color:var(--ube);margin-bottom:4mm}
+  h2 .num{display:inline-block;background:var(--yellow);color:var(--black);border-radius:50%;width:11mm;height:11mm;
+          text-align:center;line-height:11mm;font-size:14pt;margin-right:3mm;vertical-align:middle}
+  h3{font-size:13pt;margin:5mm 0 2mm;color:var(--ube)}
+  p{margin-bottom:2.5mm}
+  .footer{position:absolute;bottom:9mm;left:18mm;right:18mm;font-size:8pt;color:#777;display:flex;justify-content:space-between;
+          border-top:1px solid var(--ubeL);padding-top:2mm}
+  table{width:100%;border-collapse:collapse;margin:2mm 0 4mm;font-size:9.5pt}
+  th{background:var(--ube);color:#fff;text-align:left;padding:2mm 3mm;font-weight:600}
+  td{padding:2mm 3mm;border-bottom:1px solid var(--ubeL);vertical-align:top}
+  tr:nth-child(even) td{background:#FAF7FD}
+  .pill{display:inline-block;padding:.6mm 3mm;border-radius:10mm;font-size:8.5pt;font-weight:600}
+  .draft{position:absolute;top:10mm;right:12mm;background:var(--coral);color:#fff;font-family:Fredoka;font-weight:700;
+         padding:1.5mm 5mm;border-radius:10mm;font-size:10pt;letter-spacing:.5px}
+
+  /* Cover */
+  .cover{background:var(--ube);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:25mm}
+  .cover .wordmark{font-family:Fredoka;font-weight:700;font-size:68pt;line-height:1;letter-spacing:-1px}
+  .cover .wordmark .w{color:var(--yellow)}
+  .cover .tag{font-family:Fredoka;font-size:22pt;color:var(--yellow);margin-top:6mm}
+  .cover .sub{font-size:12pt;opacity:.9;margin-top:2mm}
+  .cover .meta{position:absolute;bottom:22mm;left:25mm;font-size:10pt;opacity:.85}
+  .blob{position:absolute;border-radius:50%}
+
+  /* Logo */
+  .logo-row{display:flex;gap:6mm;margin:3mm 0 5mm}
+  .logo-box{flex:1;border-radius:5mm;height:48mm;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2mm}
+  .lbl{font-size:8pt;color:#666;text-align:center;margin-top:1.5mm}
+  .wm{font-family:Fredoka;font-weight:700;font-size:30pt;letter-spacing:-.5px}
+
+  /* Colors */
+  .swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;margin:3mm 0 5mm}
+  .sw{border-radius:4mm;overflow:hidden;border:1px solid #eee}
+  .sw .chip{height:26mm;display:flex;align-items:flex-end;padding:2mm 3mm;font-family:Fredoka;font-weight:600;font-size:11pt}
+  .sw .info{padding:2mm 3mm;font-size:8pt;line-height:1.35;background:#fff}
+  .sw .info b{font-size:9pt}
+  .bar{display:flex;height:9mm;border-radius:3mm;overflow:hidden;margin:2mm 0 5mm}
+  .rules{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}
+  .rule{border-radius:3mm;padding:4mm;font-family:Fredoka;font-weight:600;font-size:12pt;text-align:center}
+  .rule small{display:block;font-family:Poppins;font-weight:500;font-size:8pt;margin-top:1mm}
+
+  /* Type */
+  .type-sample{border:1px solid var(--ubeL);border-radius:4mm;padding:5mm;margin-bottom:4mm}
+
+  /* Voice */
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+  .card{border-radius:4mm;padding:4mm 5mm}
+  .say{background:#E9F7F5;border-left:2mm solid var(--teal)}
+  .dont{background:#FDECE7;border-left:2mm solid var(--coral)}
+
+  /* Mockups */
+  .banner{background:var(--ube);border-radius:4mm;height:38mm;display:flex;align-items:center;padding:0 8mm;gap:6mm;color:#fff}
+  .listing{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin-top:5mm}
+  .lst{border-radius:4mm;height:58mm;position:relative;overflow:hidden;background:var(--ubeL)}
+  .sheet{position:absolute;left:8mm;right:8mm;top:12mm;bottom:8mm;background:#fff;border-radius:2mm;box-shadow:0 1mm 3mm rgba(0,0,0,.15);overflow:hidden}
+  .sheet .hdr{background:var(--ube);height:6mm}
+  .sheet .row{height:4.5mm;border-bottom:1px solid #eee;display:flex}
+  .sheet .row span{flex:1;border-right:1px solid #eee}
+  .corner{position:absolute;top:0;left:0;background:var(--ube);color:#fff;font-family:Fredoka;font-weight:600;padding:2mm 4mm;border-bottom-right-radius:4mm;font-size:10pt}
+  .dl{position:absolute;bottom:3mm;right:3mm;background:var(--yellow);font-family:Fredoka;font-weight:600;padding:1mm 3mm;border-radius:10mm;font-size:8pt}
+  .check{display:inline-block;width:5mm;height:5mm;border:1.5px solid var(--ube);border-radius:1mm;margin-right:3mm;vertical-align:middle}
+  .approve li{list-style:none;padding:2.5mm 0;border-bottom:1px dashed var(--ubeL);font-size:11pt}
+</style>
+</head>
+<body>
+
+<!-- 1. COVER -->
+<section class="page cover">
+  <div class="blob" style="width:120mm;height:120mm;background:#7B4BB7;right:-35mm;top:-30mm"></div>
+  <div class="blob" style="width:60mm;height:60mm;background:var(--yellow);right:25mm;bottom:40mm;opacity:.95"></div>
+  <div class="blob" style="width:28mm;height:28mm;background:var(--pink);right:12mm;bottom:95mm"></div>
+  <div class="draft" style="background:var(--yellow);color:var(--black)">DRAFT v0.1 · FOR APPROVAL</div>
+  <div style="position:relative">
+    <div class="wordmark">ube<span class="w">wise</span></div>
+    <div class="tag">Smart tools. Sweet wins.</div>
+    <div class="sub">Brand Guide · Kaya mo 'yan! 💜</div>
+  </div>
+  <div class="meta">Version 0.1 · 30 November 2026</div>
+</section>
+
+<!-- 2. BRAND AT A GLANCE -->
+<section class="page">
+  <div class="draft">DRAFT</div>
+  <h2><span class="num">1</span>Brand at a glance</h2>
+  <table>
+    <tr><td style="width:32%"><b>Name</b></td><td><b class="fred" style="font-size:13pt;color:var(--ube)">Ubewise</b> (one word; capital U only)</td></tr>
+    <tr><td><b>Say it</b></td><td>"OO-beh-wise"</td></tr>
+    <tr><td><b>Meaning</b></td><td><b>Ube</b>, the Filipino purple yam loved worldwide, + <b>wise</b> (smart with money and time)</td></tr>
+    <tr><td><b>Tagline</b></td><td><b>Smart tools. Sweet wins.</b></td></tr>
+    <tr><td><b>PH tagline</b></td><td><b>Kaya mo 'yan!</b> ("You've got this!")</td></tr>
+    <tr><td><b>Promise</b></td><td>Simple, cheerful tools that make money and life feel manageable.</td></tr>
+    <tr><td><b>Personality</b></td><td>
+      <span class="pill" style="background:var(--yellow)">Cheerful</span>
+      <span class="pill" style="background:var(--pink)">Empowering</span>
+      <span class="pill" style="background:var(--teal)">Smart</span>
+      <span class="pill" style="background:var(--ube);color:#fff">Proudly Filipino</span></td></tr>
+  </table>
+
+  <h2 style="margin-top:8mm"><span class="num">2</span>Our story</h2>
+  <div class="card" style="background:var(--ubeL);font-size:11.5pt;line-height:1.6">
+    <p>Ube is humble, Filipino, and now loved around the world. It turns ordinary things like lattes, cakes, and ice cream into something <b>delightful</b>.</p>
+    <p><b style="color:var(--ube)">Ubewise does the same for everyday money and life tasks.</b> We take budgets, payroll, taxes, and inventory, things that usually feel stressful, and make them simple, colorful, and a little bit sweet.</p>
+    <p style="margin:0"><i>Made by a working mom who knows how little time busy people have.</i></p>
+  </div>
+  <div class="footer"><span>Ubewise Brand Guide · v0.1 draft</span><span>2</span></div>
+</section>
+
+<!-- 3. AUDIENCE + BRAND FAMILY -->
+<section class="page">
+  <div class="draft">DRAFT</div>
+  <h2><span class="num">3</span>Who we serve</h2>
+  <table>
+    <tr><th>Audience</th><th>What they need</th><th>Example products</th></tr>
+    <tr><td><b>Busy families</b> (worldwide)</td><td>Get control of money and home life</td><td>Budget + debt payoff, meal + grocery planner</td></tr>
+    <tr><td><b>Freelancers &amp; side hustlers</b></td><td>Track income and taxes without an accountant</td><td>Income + BIR 8% tax tracker</td></tr>
+    <tr><td><b>Small sellers / sari-sari stores</b></td><td>Know their real profit</td><td>Inventory + profit tracker</td></tr>
+    <tr><td><b>Small employers</b> (PH)</td><td>Correct payroll and deductions</td><td>SSS / PhilHealth / Pag-IBIG payroll</td></tr>
+    <tr><td><b>Small landlords</b></td><td>Know who has paid and what needs repair</td><td>Rent tracker</td></tr>
+  </table>
+
+  <h2 style="margin-top:8mm"><span class="num">4</span>Brand family</h2>
+  <p>One master brand. Every product is <b>"Ubewise" + one plain English word</b>.</p>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:4mm;margin-top:5mm">
+    <div class="wm" style="background:var(--ube);color:#fff;padding:3mm 10mm;border-radius:5mm">ube<span style="color:var(--yellow)">wise</span></div>
+    <div style="width:1px;height:6mm;background:var(--ube)"></div>
+    <div style="display:flex;gap:5mm">
+      <div class="card fred" style="background:var(--yellow);text-align:center;width:50mm"><b style="font-size:13pt">Ubewise Sheets</b><br><span style="font-family:Poppins;font-size:8.5pt">Templates · <b>NOW</b><br>Etsy · Gumroad · GCash</span></div>
+      <div class="card fred" style="background:var(--teal);text-align:center;width:50mm"><b style="font-size:13pt">Ubewise Payroll</b><br><span style="font-family:Poppins;font-size:8.5pt">Web app · <b>LATER</b><br>Phase 3 SaaS</span></div>
+      <div class="card fred" style="background:var(--pink);text-align:center;width:50mm"><b style="font-size:13pt">Ubewise Tax…</b><br><span style="font-family:Poppins;font-size:8.5pt">More apps · <b>FUTURE</b><br>Budget, Rent, …</span></div>
+    </div>
+  </div>
+  <div class="footer"><span>Ubewise Brand Guide · v0.1 draft</span><span>3</span></div>
+</section>
+
+<!-- 4. LOGO -->
+<section class="page">
+  <div class="draft">DRAFT</div>
+  <h2><span class="num">5</span>Logo direction</h2>
+  <p>These are concept sketches. The final logo will be made in Canva once this guide is approved.</p>
+  <div class="logo-row">
+    <div style="flex:1"><div class="logo-box" style="background:#fff;border:1px solid var(--ubeL)">
+      <svg width="120" height="80" viewBox="0 0 120 80"><ellipse cx="60" cy="48" rx="34" ry="26" fill="#6B3FA0"/><path d="M60 22 L60 6 M52 13 L60 4 L68 13" stroke="#ECE21C" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="50" cy="42" rx="8" ry="5" fill="#B794E0" opacity=".6"/></svg>
+      <div class="wm"><span style="color:var(--ube)">ube</span>wise</div></div>
+      <div class="lbl">Primary: symbol + wordmark on white</div></div>
+    <div style="flex:1"><div class="logo-box" style="background:var(--ube)">
+      <svg width="120" height="80" viewBox="0 0 120 80"><ellipse cx="60" cy="48" rx="34" ry="26" fill="#fff"/><path d="M60 22 L60 6 M52 13 L60 4 L68 13" stroke="#ECE21C" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="50" cy="42" rx="8" ry="5" fill="#E6D9F5"/></svg>
+      <div class="wm" style="color:#fff">ube<span style="color:var(--yellow)">wise</span></div></div>
+      <div class="lbl">Reversed: on Ube Purple</div></div>
+  </div>
+  <div class="logo-row">
+    <div style="flex:1;display:flex;gap:5mm;align-items:center;justify-content:center;border:1px solid var(--ubeL);border-radius:5mm;height:40mm">
+      <svg width="90" height="90" viewBox="0 0 90 90"><circle cx="45" cy="45" r="42" fill="#6B3FA0"/><text x="45" y="62" font-family="Fredoka,Arial" font-weight="700" font-size="50" fill="#fff" text-anchor="middle">u</text><path d="M66 20 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#ECE21C"/></svg>
+      <svg width="54" height="54" viewBox="0 0 90 90"><circle cx="45" cy="45" r="42" fill="#6B3FA0"/><text x="45" y="62" font-family="Fredoka,Arial" font-weight="700" font-size="50" fill="#fff" text-anchor="middle">u</text><path d="M66 20 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#ECE21C"/></svg>
+      <svg width="30" height="30" viewBox="0 0 90 90"><circle cx="45" cy="45" r="42" fill="#6B3FA0"/><text x="45" y="62" font-family="Fredoka,Arial" font-weight="700" font-size="50" fill="#fff" text-anchor="middle">u</text><path d="M66 20 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#ECE21C"/></svg>
+    </div>
+  </div>
+  <div class="lbl" style="margin-top:-3mm">App / shop icon: purple circle, white "u", yellow sparkle (shown at 3 sizes)</div>
+
+  <h3>Logo rules</h3>
+  <div class="cols">
+    <div class="card say"><b>✅ Do</b><br>• Leave clear space at least as wide as the letter "u"<br>• Keep it at least 24 px tall<br>• Use it on white, Ube Light, or Ube Purple</div>
+    <div class="card dont"><b>❌ Don't</b><br>• Stretch, rotate, or add shadows<br>• Put it on busy photos<br>• Change the colors or put purple on purple</div>
+  </div>
+  <div class="footer"><span>Ubewise Brand Guide · v0.1 draft</span><span>4</span></div>
+</section>
+
+<!-- 5. COLORS -->
+<section class="page">
+  <div class="draft">DRAFT</div>
+  <h2><span class="num">6</span>Color palette</h2>
+  <p><b>Ube Purple</b> is new and makes the name instantly recognizable. Your six original colors stay.</p>
+  <div class="swatches">
+    <div class="sw"><div class="chip" style="background:#6B3FA0;color:#fff">Ube Purple</div><div class="info"><b>#6B3FA0</b> · NEW<br>Primary: logo, headers, banners</div></div>
+    <div class="sw"><div class="chip" style="background:#E6D9F5">Ube Light</div><div class="info"><b>#E6D9F5</b> · NEW<br>Light backgrounds, table headers</div></div>
+    <div class="sw"><div class="chip" style="background:#ECE21C">Sunny Yellow</div><div class="info"><b>#ECE21C</b><br>Highlights, wins, sparkles</div></div>
+    <div class="sw"><div class="chip" style="background:#EC532B">Coral</div><div class="info"><b>#EC532B</b><br>Buy buttons, Sale and New badges</div></div>
+    <div class="sw"><div class="chip" style="background:#F4C2D0">Pastel Pink</div><div class="info"><b>#F4C2D0</b><br>Soft cards, secondary backgrounds</div></div>
+    <div class="sw"><div class="chip" style="background:#80CEC3">Mint Teal</div><div class="info"><b>#80CEC3</b><br>"Paid / Done" states, dividers</div></div>
+    <div class="sw"><div class="chip" style="background:#198BD6">Cobalt</div><div class="info"><b>#198BD6</b><br>Charts, icons, links</div></div>
+    <div class="sw"><div class="chip" style="background:#121212;color:#fff">Jet Black</div><div class="info"><b>#121212</b><br>Body text, outlines</div></div>
+  </div>
+  <h3>Color balance</h3>
+  <div class="bar">
+    <div style="flex:40;background:#fff;border:1px solid #ddd"></div><div style="flex:25;background:#6B3FA0"></div>
+    <div style="flex:15;background:#ECE21C"></div><div style="flex:6;background:#F4C2D0"></div><div style="flex:6;background:#80CEC3"></div>
+    <div style="flex:4;background:#EC532B"></div><div style="flex:4;background:#198BD6"></div>
+  </div>
+  <p style="font-size:8.5pt;color:#555;margin-top:-3mm">40% white / Ube Light · 25% Ube Purple · 15% Yellow · 20% the other colors</p>
+  <h3>Readability rules (contrast checked)</h3>
+  <div class="rules">
+    <div class="rule" style="background:#6B3FA0;color:#ECE21C">Sweet win!<small style="color:#fff">✅ Yellow on purple (5.4:1)</small></div>
+    <div class="rule" style="background:#6B3FA0;color:#fff">Kaya mo 'yan!<small>✅ White on purple (7.4:1)</small></div>
+    <div class="rule" style="background:#ECE21C">Sorted!<small>✅ Black on yellow (13.8:1)</small></div>
+    <div class="rule" style="background:#fff;border:1px solid #ddd;color:#ECE21C">Unreadable<small style="color:#EC532B">❌ Yellow on white (1.4:1)</small></div>
+    <div class="rule" style="background:#6B3FA0;color:#121212">Too dark<small style="color:#fff">❌ Black on purple (2.5:1)</small></div>
+    <div class="rule" style="background:#EC532B;color:#fff;font-size:14pt">BUY NOW<small>⚠️ White on coral: large bold text only</small></div>
+  </div>
+  <div class="footer"><span>Ubewise Brand Guide · v0.1 draft</span><span>5</span></div>
+</section>
+
+<!-- 6. TYPE + VOICE -->
+<section class="page">
+  <div class="draft">DRAFT</div>
+  <h2><span class="num">7</span>Typography</h2>
+  <div class="type-sample"><div style="font-size:8pt;color:#777">HEADLINES + LOGO · Fredoka Bold</div>
+    <div class="fred" style="font-size:26pt;font-weight:700;color:var(--ube)">Your budget, sorted.</div></div>
+  <div class="type-sample"><div style="font-size:8pt;color:#777">BODY · Poppins Regular</div>
+    <div style="font-size:11pt">Track every peso in 10 minutes a week. Instant download, works in Excel and Google Sheets.</div></div>
+  <div class="type-sample" style="font-family:Arial"><div style="font-size:8pt;color:#777">INSIDE SPREADSHEETS · Arial / Calibri (always available)</div>
+    <div style="font-size:11pt">Total Income · Total Expenses · Savings Rate</div></div>
+
+  <h2 style="margin-top:6mm"><span class="num">8</span>Voice &amp; tone</h2>
+  <p>We sound like <b>a cheerful, smart friend who's good with numbers and always cheers you on.</b></p>
+  <div class="cols">
+    <div class="card say"><b>✅ Say</b><br>"Your budget, sorted in 10 minutes."<br>"Paid off ₱5,000? That's a sweet win! 🎉"<br>"Payroll done. Kaya mo 'yan!"<br>"I-track ang gastos, hassle-free!"</div>
+    <div class="card dont"><b>❌ Don't say</b><br>"A comprehensive financial management solution."<br>"Stop wasting money."<br>"Ensure statutory compliance."<br>Anything that shames or lectures.</div>
+  </div>
+  <p style="margin-top:4mm"><b>Signature words:</b>
+    <span class="pill" style="background:var(--yellow)">sweet win</span> <span class="pill" style="background:var(--teal)">sorted</span>
+    <span class="pill" style="background:var(--pink)">kaya mo 'yan</span> <span class="pill" style="background:var(--ubeL)">small steps</span>
+    &nbsp;· <b>Emoji:</b> 0–2 per message 💜 🎉 ✅ ✨</p>
+  <p><b>Language:</b> plain friendly English for international buyers; light Taglish for the PH line.</p>
+  <div class="footer"><span>Ubewise Brand Guide · v0.1 draft</span><span>6</span></div>
+</section>
+
+<!-- 7. APPLICATIONS -->
+<section class="page">
+  <div class="draft">DRAFT</div>
+  <h2><span class="num">9</span>The brand in action</h2>
+  <h3>Etsy / Gumroad shop banner</h3>
+  <div class="banner">
+    <svg width="70" height="60" viewBox="0 0 120 80"><ellipse cx="60" cy="48" rx="34" ry="26" fill="#fff"/><path d="M60 22 L60 6 M52 13 L60 4 L68 13" stroke="#ECE21C" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div><div class="wm" style="font-size:26pt">ube<span style="color:var(--yellow)">wise</span></div>
+      <div class="fred" style="color:var(--yellow);font-size:14pt">Smart tools. Sweet wins.</div></div>
+    <div style="margin-left:auto;text-align:right;font-size:9pt">Budget · Payroll · Tax · Inventory<br><span class="pill" style="background:var(--yellow);color:var(--black);margin-top:2mm">Instant download</span></div>
+  </div>
+  <h3>Listing images (same layout on every product)</h3>
+  <div class="listing">
+    <div class="lst"><div class="corner">Debt Payoff Planner</div>
+      <div class="sheet"><div class="hdr"></div><div class="row"><span></span><span></span><span></span></div><div class="row"><span></span><span style="background:#80CEC3"></span><span></span></div><div class="row"><span></span><span></span><span></span></div><div class="row"><span></span><span style="background:#ECE21C"></span><span></span></div><div class="row"><span></span><span></span><span></span></div></div>
+      <div class="dl">✨ Instant download</div></div>
+    <div class="lst" style="background:var(--pink)"><div class="corner">PH Payroll Calculator</div>
+      <div class="sheet"><div class="hdr"></div><div class="row"><span></span><span></span><span></span><span></span></div><div class="row"><span></span><span></span><span style="background:#80CEC3"></span><span></span></div><div class="row"><span></span><span></span><span></span><span></span></div><div class="row"><span style="background:#E6D9F5"></span><span></span><span></span><span></span></div></div>
+      <div class="dl">SSS · PhilHealth · Pag-IBIG</div></div>
+  </div>
+  <h3>Everywhere else</h3>
+  <table>
+    <tr><th style="width:30%">Where</th><th>How</th></tr>
+    <tr><td><b>Inside templates</b></td><td>Welcome tab with the logo · Ube Purple header row with white text · Ube Light table headers · Mint Teal for "Paid/Done"</td></tr>
+    <tr><td><b>Buyer guide PDF</b></td><td>Ube Purple cover, then a white page with step-by-step instructions</td></tr>
+    <tr><td><b>Thank-you message</b></td><td>"Thank you for choosing Ubewise! 💜 Here's to your next sweet win."</td></tr>
+  </table>
+  <div class="footer"><span>Ubewise Brand Guide · v0.1 draft</span><span>7</span></div>
+</section>
+
+<!-- 8. CHECKLIST + APPROVAL -->
+<section class="page">
+  <div class="draft">DRAFT</div>
+  <h2><span class="num">10</span>Secure the name</h2>
+  <table>
+    <tr><th>Item</th><th style="width:45%">Status (checked 30 Nov 2026)</th></tr>
+    <tr><td>ubewise.com</td><td><span class="pill" style="background:var(--teal)">✅ Available</span> Register soon</td></tr>
+    <tr><td>Gumroad <b>ubewise</b></td><td><span class="pill" style="background:var(--teal)">✅ Available</span></td></tr>
+    <tr><td>Etsy shop <b>Ubewise</b></td><td><span class="pill" style="background:var(--yellow)">❓ Try during signup</span></td></tr>
+    <tr><td>Instagram / TikTok / Facebook</td><td><span class="pill" style="background:var(--yellow)">❓ Check manually</span></td></tr>
+    <tr><td>Trademark "UBEWISE": IPOPHL + USPTO (classes 9, 16, 42)</td><td><span class="pill" style="background:var(--coral);color:#fff">❓ Search before spending on the logo</span></td></tr>
+  </table>
+
+  <h2 style="margin-top:8mm"><span class="num">✓</span>Owner approval</h2>
+  <ul class="approve">
+    <li><span class="check"></span>Name: <b>Ubewise</b></li>
+    <li><span class="check"></span>Tagline: <b>Smart tools. Sweet wins.</b> / <b>Kaya mo 'yan!</b></li>
+    <li><span class="check"></span>Colors: add <b>Ube Purple</b> + <b>Ube Light</b> to the palette</li>
+    <li><span class="check"></span>Fonts: <b>Fredoka</b> + <b>Poppins</b></li>
+    <li><span class="check"></span>Voice &amp; tone</li>
+    <li><span class="check"></span>Logo direction (ube symbol with an upward leaf)</li>
+  </ul>
+  <h3>Changes requested</h3>
+  <div style="border:1px dashed var(--ube);border-radius:3mm;height:40mm"></div>
+  <p style="margin-top:4mm;font-size:9pt">Signed: ______________________ &nbsp;&nbsp; Date: ____________</p>
+  <div class="footer"><span>Ubewise Brand Guide · v0.1 draft</span><span>8</span></div>
+</section>
+</body>
+</html>
