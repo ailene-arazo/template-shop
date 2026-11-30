@@ -4,6 +4,16 @@ Newest first. Each entry records what we decided, why, and the alternatives we c
 
 ---
 
+## D-003: One master brand for templates + future SaaS (draft)
+**Date:** 2026-11-30 · **Details:** [branding/brand-guide.md](branding/brand-guide.md)
+
+- **Decision:** Use one broad master brand with named products underneath (e.g. "Kaya Sheets", "Kaya Payroll"). Feel: cheerful & empowering. Name style: English with a Filipino touch. Palette: yellow, coral, pink, teal, cobalt, black.
+- **Why:** The templates and the SaaS serve the same customers, there's one brand to run, trust carries over, and it costs less.
+- **Status:** Name **pending**. Kaya Co. is recommended, but availability isn't checked yet.
+- **Alternatives:** Separate brands. Use only if the SaaS serves a very different audience or will be sold separately.
+
+---
+
 ## D-002: Start with two product lines (international + Philippines)
 **Date:** 2026-11-30 · **Idea:** [template-shop](ideas/template-shop/plan.md)
 
