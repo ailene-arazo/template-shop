@@ -8,6 +8,7 @@ from openpyxl.drawing.image import Image as XLImage
 REPO = pathlib.Path(__file__).resolve().parents[4]
 LOGO = REPO / "branding" / "logo" / "ubewise-logo-color.png"
 MASCOT = REPO / "branding" / "logo" / "ube-buddy-mascot.png"
+LOGO_ON_PURPLE = REPO / "branding" / "logo" / "ubewise-logo-on-purple.png"
 
 UBE, UBE_L, YELLOW, CORAL, PINK, TEAL, COBALT, BLACK = (
     "6B3FA0", "E6D9F5", "ECE21C", "EC532B", "F4C2D0", "80CEC3", "198BD6", "121212")

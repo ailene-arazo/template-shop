@@ -14,13 +14,14 @@ Freelancer Income + BIR 8% Tax Tracker (Philippines) | Excel & Google Sheets
 | Gumroad field | File |
 |---|---|
 | Cover (1280×720) | `images/01-cover.png` |
-| Extra covers | `02-dashboard.png`, `03-quarterly.png`, `04-income-log.png`, `05-compare.png`, `06-included.png` |
-| Thumbnail (square) | `images/07-thumbnail.png` |
+| Extra covers | `02-dashboard.png`, `03-quarterly.png`, `04-income-log.png`, `05-compare.png`, `06-report.png`, `07-included.png` |
+| Thumbnail (square) | `images/08-thumbnail.png` |
 
 ## Files to upload (the "Content")
 1. `Ubewise_Freelancer_Tax_Tracker_PH.xlsx`: the blank tracker
 2. `Ubewise_Freelancer_Tax_Tracker_PH_SAMPLE.xlsx`: the filled-in example
-3. `Buyer-Guide.pdf`, made from [buyer-guide.md](buyer-guide.md) (optional)
+3. `examples/Sample_Report_Full_Year.pdf`: an example of the PDF report (optional, nice to show)
+4. `Buyer-Guide.pdf`, made from [buyer-guide.md](buyer-guide.md) (optional)
 
 ## Summary (the short line under the title)
 Log your freelance income and know your BIR 1701Q tax instantly. Built for Filipino freelancers on the 8% option.
@@ -36,7 +37,8 @@ You're great at your work, but computing your BIR quarterly tax? Not so fun. Thi
 - **Quarterly Tax**: your **1701Q and 1701A** amounts, computed the BIR way: cumulative income, the ₱250,000 deduction, **Form 2307** withholding credits, and payments from earlier quarters.
 - **Deadlines + status**: May 15, Aug 15, Nov 15 and Apr 15. Overdue quarters turn coral so you never miss one.
 - **8% vs Graduated**: see which option costs you less tax, with OSD or itemized deductions and the 3% percentage tax.
-- **Dashboard**: total income, tax due, the next deadline, the amount to pay, a monthly chart, and income per client.
+- **Interactive Dashboard**: pick any **quarter, month, or client**, and every number, chart and breakdown updates instantly.
+- **One-page PDF Report**: choose a period and save it as a PDF to send to your accountant, or use it for loan, visa and bank requirements.
 - **₱3M warning**: alerts you if you go over the 8% limit.
 
 **🎁 You get**

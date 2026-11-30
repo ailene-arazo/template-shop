@@ -9,8 +9,8 @@ sys.path.insert(0, str(HERE.parent / "_shared"))
 from ubewise_xlsx import *  # noqa
 from openpyxl import Workbook
 from openpyxl.chart import BarChart, Reference
-from openpyxl.formatting.rule import FormulaRule
-from openpyxl.styles import Alignment
+from openpyxl.formatting.rule import FormulaRule, DataBarRule
+from openpyxl.styles import Alignment, Border, Side
 
 FIRST, LAST = 5, 504                      # Income Log data rows
 S, IL, QT = "Settings", "Income Log", "Quarterly Tax"
@@ -28,6 +28,7 @@ def build(sample: bool):
     ws0 = wb.active
     ws0.title = "Start Here"
     dash = wb.create_sheet("Dashboard")
+    report = wb.create_sheet("Report")
     log = wb.create_sheet(IL)
     qt = wb.create_sheet(QT)
     cmp_ = wb.create_sheet("8% vs Graduated")
@@ -237,64 +238,233 @@ def build(sample: bool):
             "This is an estimate to help you decide. It is not tax advice."]):
         label(cm, f"B{28+i}", "•  " + n, 9, color=GRAY)
 
+    # ---------------- Filter helpers ----------------
+    MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+    def base_sum(col, lo, hi, extra=""):
+        return (f'SUMIFS({rng(col)},{rng("M")},{YEAR},{rng("L")},">="&{lo},{rng("L")},"<="&{hi}{extra})')
+
+    def fsum(col, lo, hi, cl, extra=""):
+        """SUMIFS over the Income Log for months lo..hi, optionally one client (cl cell)."""
+        return (f'IF(OR({cl}="",{cl}="All clients"),{base_sum(col, lo, hi, extra)},'
+                f'{base_sum(col, lo, hi, extra + "," + rng("B") + "," + cl)})')
+
+    def fcount(lo, hi, cl):
+        b_ = f'COUNTIFS({rng("M")},{YEAR},{rng("L")},">="&{lo},{rng("L")},"<="&{hi}'
+        return f'IF(OR({cl}="",{cl}="All clients"),{b_}),{b_},{rng("B")},{cl}))'
+
+    def filter_bar(ws, row, pcell, pmerge, ccell, cmerge, helpers):
+        """Period + client dropdowns. helpers = (idx, lo, hi) cells in hidden columns."""
+        ws.row_dimensions[row].height = 26
+        for ref, merge, src, default in [(pcell, pmerge, f"{q(S)}$K$5:$K$21", "Full year"),
+                                         (ccell, cmerge, f"{q(S)}$L$5:$L$25", "All clients")]:
+            ws.merge_cells(merge)
+            for row_cells in ws[merge]:
+                for cc in row_cells:
+                    cc.fill = fill(INPUT); cc.border = BOX
+            c = ws[ref]; c.value = default
+            c.font = F(UBE, 11, True); c.alignment = Alignment(horizontal="center", vertical="center")
+            dropdown(ws, src, ref)
+        idx, lo, hi = helpers
+        ws[idx] = f"=IFERROR(MATCH({pcell},{q(S)}$K$5:$K$21,0),1)"
+        ws[lo] = f"=IF({idx}=1,1,IF({idx}<=5,3*({idx}-1)-2,{idx}-5))"
+        ws[hi] = f"=IF({idx}=1,12,IF({idx}<=5,3*({idx}-1),{idx}-5))"
+
+    # lists for the filter dropdowns (hidden columns on Settings)
+    for k, v in enumerate(["Full year", "Q1 (Jan–Mar)", "Q2 (Apr–Jun)", "Q3 (Jul–Sep)", "Q4 (Oct–Dec)"] + MONTHS):
+        st[f"K{5+k}"] = v
+    st["L5"] = "All clients"
+    for k in range(20):
+        st[f"L{6+k}"] = f'=IF(G{5+k}="","",G{5+k})'
+    st.column_dimensions["K"].hidden = True
+    st.column_dimensions["L"].hidden = True
+
+    def month_table(ws, row, lo, hi, cl):
+        headers(ws, row, 2, ["Month", "Gross (₱)", "Withheld (₱)", "Net (₱)"], height=22)
+        for i, mname in enumerate(MONTHS):
+            r = row + 1 + i
+            m = i + 1
+            ws[f"B{r}"] = mname; ws[f"B{r}"].border = BOX; ws[f"B{r}"].font = F(bold=True)
+            gate = f"AND({m}>={lo},{m}<={hi})"
+            ws[f"C{r}"] = f"=IF({gate},{fsum('H', m, m, cl)},0)"
+            ws[f"D{r}"] = f"=IF({gate},{fsum('I', m, m, cl)},0)"
+            ws[f"E{r}"] = f"=C{r}-D{r}"
+            for col in "CDE":
+                calc(ws[f"{col}{r}"], MONEY)
+        t = row + 13
+        ws[f"B{t}"] = "Total"; ws[f"B{t}"].font = F(UBE, bold=True); ws[f"B{t}"].border = BOX
+        for col in "CDE":
+            ws[f"{col}{t}"] = f"=SUM({col}{row+1}:{col}{row+12})"
+            calc(ws[f"{col}{t}"], MONEY, bold=True, color=UBE)
+        # gray out months outside the selected period
+        ws.conditional_formatting.add(f"B{row+1}:E{row+12}", FormulaRule(
+            formula=[f"OR(ROW()-{row}<{lo},ROW()-{row}>{hi})"], font=F("BBBBBB")))
+
+    def month_chart(ws, row, anchor, w, h, title_):
+        ch = BarChart()
+        ch.type = "col"; ch.title = title_; ch.style = 10; ch.legend = None
+        ch.add_data(Reference(ws, min_col=3, min_row=row, max_row=row + 12), titles_from_data=True)
+        ch.set_categories(Reference(ws, min_col=2, min_row=row + 1, max_row=row + 12))
+        ch.series[0].graphicalProperties.solidFill = UBE
+        ch.series[0].graphicalProperties.line.solidFill = UBE
+        ch.y_axis.numFmt = '#,##0'; ch.y_axis.majorGridlines = None
+        ch.x_axis.delete = False; ch.y_axis.delete = False
+        ch.height, ch.width = h, w
+        ws.add_chart(ch, anchor)
+
+    def breakdown(ws, row, n, lo, hi, cl, total_period, total_filtered, sel_client=None):
+        """Client table in B:E (share of all clients) and category table in G:J (respects client filter)."""
+        headers(ws, row, 2, ["Client", "", "Income (₱)", "Share"], height=22)
+        ws.merge_cells(f"B{row}:C{row}")
+        headers(ws, row, 7, ["Category", "", "Income (₱)", "Share"], height=22)
+        ws.merge_cells(f"G{row}:H{row}")
+        for i in range(n):
+            r = row + 1 + i
+            ws.merge_cells(f"B{r}:C{r}")
+            ws[f"B{r}"] = f'=IF({q(S)}$G${5+i}="","",{q(S)}$G${5+i})'; ws[f"B{r}"].border = BOX
+            ws[f"D{r}"] = f'=IF(B{r}="","",{base_sum("H", lo, hi, "," + rng("B") + ",B" + str(r))})'
+            ws[f"E{r}"] = f'=IF(OR(B{r}="",{total_period}=0),"",D{r}/{total_period})'
+            calc(ws[f"D{r}"], MONEY); calc(ws[f"E{r}"], PCT)
+            ws.merge_cells(f"G{r}:H{r}")
+            ws[f"G{r}"] = f'=IF({q(S)}$E${5+i}="","",{q(S)}$E${5+i})'; ws[f"G{r}"].border = BOX
+            ws[f"I{r}"] = f'=IF(G{r}="","",{fsum("H", lo, hi, cl, "," + rng("D") + ",G" + str(r))})'
+            ws[f"J{r}"] = f'=IF(OR(G{r}="",{total_filtered}=0),"",I{r}/{total_filtered})'
+            calc(ws[f"I{r}"], MONEY); calc(ws[f"J{r}"], PCT)
+        last = row + n
+        for rr in (f"E{row+1}:E{last}", f"J{row+1}:J{last}"):
+            ws.conditional_formatting.add(rr, DataBarRule(start_type="num", start_value=0, end_type="num",
+                                                          end_value=1, color="B794E0", showValue=True))
+        if sel_client:
+            ws.conditional_formatting.add(f"B{row+1}:E{last}", FormulaRule(
+                formula=[f'AND($B{row+1}<>"",$B{row+1}={sel_client})'], fill=fill(YELLOW)))
+
+    def section(ws, ref, text, last_col="I"):
+        c = label(ws, ref, text, 11, True, UBE)
+        row = int(ref[1:])
+        for col in "BCDEFGHIJ"[: "BCDEFGHIJ".index(last_col) + 1]:
+            ws[f"{col}{row}"].border = Border(bottom=Side(style="medium", color=UBE))
+        return c
+
     # ---------------- Dashboard ----------------
     d = dash
     base(d, {"A": 2, **{c_: 12.5 for c_ in "BCDEFGHIJKLM"}, "N": 2}, tab=UBE)
-    title(d, "Dashboard", "Your freelance income and taxes at a glance.", 14)
+    for c_ in "OPQR":
+        d.column_dimensions[c_].hidden = True
+    title(d, "Dashboard", "Your freelance income and taxes at a glance. Use the yellow filters to explore.", 14)
     label(d, "B3", f'="Tax year "&{YEAR}&IF({q(S)}$C$4<>"","  ·  "&{q(S)}$C$4,"")', 10, True, UBE)
+    label(d, "B4", "Period ▸", 10, True, UBE).alignment = Alignment(horizontal="right", vertical="center")
+    label(d, "F4", "Client ▸", 10, True, UBE).alignment = Alignment(horizontal="right", vertical="center")
+    filter_bar(d, 4, "C4", "C4:D4", "G4", "G4:I4", ("$O$4", "$P$4", "$Q$4"))
+    label(d, "J4", "◀ Pick a period or client: everything below updates", 8, color=GRAY,
+          italic=True).alignment = Alignment(vertical="center")
+    LO, HI, CL = "$P$4", "$Q$4", "$G$4"
+    d["R4"] = "=" + base_sum("H", LO, HI)          # selected-period total, all clients (for client shares)
+
     nd = (f"IF(TODAY()<={q(QT)}L6,{q(QT)}L6,IF(TODAY()<={q(QT)}L7,{q(QT)}L7,"
           f"IF(TODAY()<={q(QT)}L8,{q(QT)}L8,IF(TODAY()<={q(QT)}L9,{q(QT)}L9,\"\"))))")
-    tiles = [
-        (5, 2, "INCOME THIS YEAR", f"={q(QT)}D9", '=TEXT(COUNT(\'Income Log\'!$H$5:$H$504)," 0")&" payments logged"', PESO, UBE_L),
-        (5, 5, "ESTIMATED INCOME TAX (8%)", f"={q(QT)}G9", f'="Effective rate: "&TEXT(IF({q(QT)}D9=0,0,{q(QT)}G9/{q(QT)}D9),"0.0%")', PESO, YELLOW),
-        (5, 8, "WITHHELD BY CLIENTS", f"={q(QT)}H9", '="Form 2307 credits"', PESO, TEAL),
-        (5, 11, "ROOM UNDER ₱3M LIMIT", f"=MAX(0,3000000-{q(QT)}D9)", '="Stay under ₱3M to keep the 8% option"', PESO, PINK),
-        (9, 2, "NEXT BIR DEADLINE", f'=IF({nd}="","All done 🎉",{nd})', f'=IF({nd}="","",INDEX({q(QT)}B6:B9,MATCH({nd},{q(QT)}L6:L9,0)))', DATE, UBE_L),
-        (9, 5, "TO PAY ON NEXT DEADLINE", f'=IF({nd}="",0,INDEX({q(QT)}J6:J9,MATCH({nd},{q(QT)}L6:L9,0)))', '="Based on income logged so far"', PESO, YELLOW),
-        (9, 8, "8% vs GRADUATED", f"=IF('8% vs Graduated'!C14<='8% vs Graduated'!C22,\"8% wins\",\"Graduated wins\")",
-         "=\"Difference: ₱\"&TEXT(ABS('8% vs Graduated'!C22-'8% vs Graduated'!C14),\"#,##0\")", None, TEAL),
-        (9, 11, "NET AFTER TAX (EST.)", f"={q(QT)}D9-{q(QT)}G9", '="Income minus estimated tax"', PESO, PINK),
-    ]
-    for row, col, cap, val, sub, fmt, color in tiles:
+    inc, wh = fsum("H", LO, HI, CL), fsum("I", LO, HI, CL)
+    label(d, "B6", '="SELECTED: "&UPPER($C$4)&IF(OR($G$4="",$G$4="All clients"),"  ·  ALL CLIENTS","  ·  "&UPPER($G$4))',
+          9, True, UBE)
+    for row, col, cap, val, sub, fmt, color in [
+            (7, 2, "INCOME", f"={inc}", f'=TEXT({fcount(LO, HI, CL)},"0")&" payments"', PESO, UBE_L),
+            (7, 5, "WITHHELD (FORM 2307)", f"={wh}", '="Tax credits you can claim"', PESO, TEAL),
+            (7, 8, "NET RECEIVED", "=$B$8-$E$8", '="What actually reached you"', PESO, PINK),
+            (7, 11, "AVERAGE PER MONTH", f"=$B$8/({HI}-{LO}+1)", f'="Over "&({HI}-{LO}+1)&" month(s)"', PESO, YELLOW)]:
         tile(d, row, col, 3, cap, val, sub, fmt, color)
-    d.row_dimensions[8].height = 8
+    d.row_dimensions[10].height = 10
+    label(d, "B11", "TAX STATUS · FULL YEAR (filters don't change these)", 9, True, UBE)
+    for row, col, cap, val, sub, fmt, color in [
+            (12, 2, "EST. INCOME TAX (8%)", f"={q(QT)}G9",
+             f'="Room under ₱3M: ₱"&TEXT(MAX(0,3000000-{q(QT)}D9),"#,##0")', PESO, YELLOW),
+            (12, 5, "NEXT BIR DEADLINE", f'=IF({nd}="","All done 🎉",{nd})',
+             f'=IF({nd}="","",INDEX({q(QT)}B6:B9,MATCH({nd},{q(QT)}L6:L9,0)))', DATE, UBE_L),
+            (12, 8, "TO PAY ON NEXT DEADLINE", f'=IF({nd}="",0,INDEX({q(QT)}J6:J9,MATCH({nd},{q(QT)}L6:L9,0)))',
+             '="Based on income logged so far"', PESO, PINK),
+            (12, 11, "8% vs GRADUATED", "=IF('8% vs Graduated'!C14<='8% vs Graduated'!C22,\"8% wins\",\"Graduated wins\")",
+             "=\"Saves you ₱\"&TEXT(ABS('8% vs Graduated'!C22-'8% vs Graduated'!C14),\"#,##0\")", None, TEAL)]:
+        tile(d, row, col, 3, cap, val, sub, fmt, color)
 
-    headers(d, 13, 2, ["Month", "Gross (₱)", "Withheld (₱)", "Net (₱)"], height=22)
-    months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
-    for i, mname in enumerate(months):
-        r = 14 + i
-        d[f"B{r}"] = mname; d[f"B{r}"].border = BOX; d[f"B{r}"].font = F(bold=True)
-        d[f"C{r}"] = f"=SUMIFS({rng('H')},{rng('M')},{YEAR},{rng('L')},{i+1})"
-        d[f"D{r}"] = f"=SUMIFS({rng('I')},{rng('M')},{YEAR},{rng('L')},{i+1})"
-        d[f"E{r}"] = f"=C{r}-D{r}"
-        for col in "CDE":
-            calc(d[f"{col}{r}"], MONEY)
-    d["B26"] = "Total"; d["B26"].font = F(UBE, bold=True)
-    for col in "CDE":
-        d[f"{col}26"] = f"=SUM({col}14:{col}25)"; calc(d[f"{col}26"], MONEY, bold=True, color=UBE)
+    month_table(d, 16, LO, HI, CL)
+    month_chart(d, 16, "G16", 15.5, 7.4, "Monthly income (₱): selected period")
+    breakdown(d, 31, 12, LO, HI, CL, "$R$4", "$B$8", sel_client="$G$4")
+    label(d, "B44", "Clients and categories come from Settings. The selected client is highlighted. "
+          "Category shares follow the client filter.", 8, color=GRAY, italic=True)
 
-    ch = BarChart()
-    ch.type = "col"; ch.title = "Monthly income (₱)"; ch.style = 10; ch.legend = None
-    ch.add_data(Reference(d, min_col=3, min_row=13, max_row=25), titles_from_data=True)
-    ch.set_categories(Reference(d, min_col=2, min_row=14, max_row=25))
-    ch.series[0].graphicalProperties.solidFill = UBE
-    ch.series[0].graphicalProperties.line.solidFill = UBE
-    ch.y_axis.numFmt = '#,##0'; ch.y_axis.majorGridlines = None
-    ch.x_axis.delete = False; ch.y_axis.delete = False
-    ch.height, ch.width = 7.2, 15.5
-    d.add_chart(ch, "G13")
+    # ---------------- Report (printable, one A4 page) ----------------
+    rp = report
+    base(rp, {"A": 2, **{c_: 11.5 for c_ in "BCDEFGHIJ"}, "K": 2, "L": 3, "M": 42}, tab=CORAL)
+    for c_ in "NOPQ":
+        rp.column_dimensions[c_].hidden = True
+    rp.row_dimensions[1].height = 46
+    for c_ in range(1, 12):
+        rp.cell(1, c_).fill = fill(UBE); rp.cell(2, c_).fill = fill(UBE_L)
+    image(rp, LOGO_ON_PURPLE, "B1", 58)
+    rp.merge_cells("F1:J1")
+    c = rp["F1"]; c.value = "INCOME & TAX REPORT"; c.font = F("FFFFFF", 15, True)
+    c.alignment = Alignment(horizontal="right", vertical="center")
+    rp.merge_cells("B2:J2")
+    c = rp["B2"]; c.value = f'="Tax year "&{YEAR}&"   ·   Generated "&TEXT(TODAY(),"mmm d, yyyy")'
+    c.font = F(UBE, 9, italic=True); c.alignment = Alignment(horizontal="right", vertical="center")
+    label(rp, "B3", "Prepared for:", 9, True, GRAY)
+    rp.merge_cells("C3:E3"); label(rp, "C3", f'=IF({q(S)}$C$4="","—",{q(S)}$C$4)', 10, True)
+    label(rp, "G3", "TIN:", 9, True, GRAY).alignment = Alignment(horizontal="right")
+    rp.merge_cells("H3:J3"); label(rp, "H3", f'=IF({q(S)}$C$5="","—",{q(S)}$C$5)', 10, True)
+    label(rp, "B5", "Period ▸", 10, True, UBE).alignment = Alignment(horizontal="right", vertical="center")
+    label(rp, "F5", "Client ▸", 10, True, UBE).alignment = Alignment(horizontal="right", vertical="center")
+    filter_bar(rp, 5, "C5", "C5:D5", "G5", "G5:I5", ("$N$5", "$O$5", "$P$5"))
+    RLO, RHI, RCL = "$O$5", "$P$5", "$G$5"
+    rp["Q5"] = "=" + base_sum("H", RLO, RHI)
+    for i, tip in enumerate(["📄 HOW TO SAVE AS PDF", "Excel: File → Export → Create PDF,",
+                             "or File → Print → Microsoft Print to PDF.", "Google Sheets: File → Download → PDF.",
+                             "The report fits on one A4 page.", "",
+                             "Pick the period and client first. The yellow", "boxes print too, so readers know what it covers.",
+                             "", "This help box is NOT printed."]):
+        label(rp, f"M{3+i}", tip, 9, i == 0, UBE if i == 0 else GRAY)
 
-    headers(d, 29, 2, ["Client", "", "Income (₱)", "Share"], height=22)
-    d.merge_cells("B29:C29")
-    for i in range(10):
-        r = 30 + i
-        d.merge_cells(f"B{r}:C{r}")
-        d[f"B{r}"] = f'=IF({q(S)}$G${5+i}="","",{q(S)}$G${5+i})'
-        d[f"B{r}"].border = BOX
-        d[f"D{r}"] = f'=IF(B{r}="","",SUMIFS({rng("H")},{rng("M")},{YEAR},{rng("B")},B{r}))'
-        d[f"E{r}"] = f'=IF(OR(B{r}="",{q(QT)}$D$9=0),"",D{r}/{q(QT)}$D$9)'
-        calc(d[f"D{r}"], MONEY); calc(d[f"E{r}"], "0%")
-    label(d, "B41", "Clients come from the list on the Settings tab.", 8, color=GRAY, italic=True)
+    section(rp, "B7", '="Summary  ·  "&$C$5&IF(OR($G$5="",$G$5="All clients"),"  ·  All clients","  ·  "&$G$5)', "J")
+    rinc, rwh = fsum("H", RLO, RHI, RCL), fsum("I", RLO, RHI, RCL)
+    for col, span, cap, val, sub, fmt, color in [
+            (2, 2, "INCOME", f"={rinc}", f'=TEXT({fcount(RLO, RHI, RCL)},"0")&" payments"', PESO, UBE_L),
+            (4, 2, "WITHHELD (2307)", f"={rwh}", '="Tax credits"', PESO, TEAL),
+            (6, 2, "NET RECEIVED", "=$B$9-$D$9", '="After withholding"', PESO, PINK),
+            (8, 3, "EST. TAX · FULL YEAR", f"={q(QT)}G9", '="8% income tax option"', PESO, YELLOW)]:
+        tile(rp, 8, col, span, cap, val, sub, fmt, color)
+    for c_ in "BDFH":
+        rp[f"{c_}9"].font = F(BLACK, 14, True)
+
+    section(rp, "B12", "Quarterly tax  ·  full year", "J")
+    headers(rp, 13, 2, ["Period", "BIR form", "Gross income", "Tax due (cumulative)", "Withheld so far",
+                        "Already paid", "Tax to pay", "Deadline", "Status"], height=30)
+    for i in range(4):
+        r, src = 14 + i, 6 + i
+        for col, scol, fmt in [("C", "B", None), ("D", "C", PESO), ("E", "G", PESO), ("F", "H", PESO),
+                               ("G", "I", PESO), ("H", "J", PESO), ("I", "L", DATE), ("J", "M", None)]:
+            rp[f"{col}{r}"] = f"={q(QT)}{scol}{src}"
+            calc(rp[f"{col}{r}"], fmt)
+            rp[f"{col}{r}"].font = F(UBE if col == "H" else BLACK, 9, col == "H")
+        rp[f"B{r}"] = ["Q1 (Jan–Mar)", "Q2 (Apr–Jun)", "Q3 (Jul–Sep)", "Annual"][i]
+        rp[f"B{r}"].font = F(BLACK, 9, True); rp[f"B{r}"].border = BOX
+        rp[f"J{r}"].alignment = Alignment(shrink_to_fit=True, vertical="center")
+        rp.row_dimensions[r].height = 20
+    rp.conditional_formatting.add("J14:J17", FormulaRule(formula=['LEFT(J14,5)="Filed"'], fill=fill(TEAL)))
+    rp.merge_cells("B18:G18")
+    label(rp, "B18", "Total tax paid so far (from your payment log)", 9, True).alignment = Alignment(horizontal="right")
+    rp["H18"] = f"=SUM({q(QT)}O6:O9)"; calc(rp["H18"], PESO, bold=True, color=UBE)
+
+    section(rp, "B20", "Monthly income", "J")
+    month_table(rp, 21, RLO, RHI, RCL)
+    month_chart(rp, 21, "F21", 10.9, 6.9, "Monthly income (₱)")
+
+    section(rp, "B36", "Income by client  ·  and by category", "J")
+    breakdown(rp, 37, 10, RLO, RHI, RCL, "$Q$5", "$B$9")
+    rp.merge_cells("B49:J49")
+    c = rp["B49"]; c.value = "Prepared with Ubewise · Smart tools. Sweet wins."
+    c.font = F(UBE, 9, True); c.alignment = Alignment(horizontal="center")
+    rp.merge_cells("B50:J51")
+    c = rp["B50"]
+    c.value = ("For record-keeping purposes. Tax amounts are estimates based on the 8% income tax option under the "
+               "TRAIN law and the data entered by the taxpayer. Not an official BIR document.")
+    c.font = F(GRAY, 7, italic=True); c.alignment = Alignment(horizontal="center", vertical="top", wrap_text=True)
 
     # ---------------- Start Here ----------------
     start_here(
@@ -304,7 +474,8 @@ def build(sample: bool):
          "Every time a client pays you, add a row in Income Log. For foreign currency, type the exchange rate on the day you received it.",
          "If a client gave you a Form 2307, type the tax they withheld. It reduces what you pay.",
          "Open Quarterly Tax to see exactly how much to pay for each 1701Q / 1701A, plus the deadline.",
-         "Check Dashboard for your totals, and 8% vs Graduated to see which option saves you more."],
+         "Check Dashboard: use the yellow Period and Client filters to explore your numbers.",
+         "Need to send a summary? Open Report, pick a period, then save it as a one-page PDF."],
         ["The 8% option is for individuals whose gross sales/receipts are ₱3,000,000 or less per year.",
          "You must choose the 8% option in your first quarterly return of the year (Q1 1701Q).",
          "Purely self-employed: the first ₱250,000 of yearly income is not taxed under the 8% option.",
@@ -319,6 +490,13 @@ def build(sample: bool):
         ws.page_setup.fitToWidth = 1
         ws.sheet_properties.pageSetUpPr.fitToPage = True
         ws.page_setup.fitToHeight = 0
+    rp.page_setup.orientation = "portrait"
+    rp.page_setup.paperSize = rp.PAPERSIZE_A4
+    rp.page_setup.fitToHeight = 1
+    rp.print_area = "A1:K51"
+    rp.print_options.horizontalCentered = True
+    rp.page_margins.left = rp.page_margins.right = 0.3
+    rp.page_margins.top = rp.page_margins.bottom = 0.4
     wb.active = 0
     finish(wb)
     out = HERE / "dist" / ("Ubewise_Freelancer_Tax_Tracker_PH_SAMPLE.xlsx" if sample else "Ubewise_Freelancer_Tax_Tracker_PH.xlsx")

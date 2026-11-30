@@ -29,8 +29,17 @@ If the rate cell turns **coral**, you forgot to type an exchange rate.
 - After paying, set **Status** to "Filed & paid" and type the date, amount and reference number.
 - Deadlines: **May 15** (Q1), **Aug 15** (Q2), **Nov 15** (Q3) and **Apr 15** of the next year (annual 1701A).
 
-## 5. Check your progress (Dashboard)
-Everything updates automatically: totals, next deadline, monthly chart and top clients.
+## 5. Explore your numbers (Dashboard)
+Use the two **yellow filter boxes** at the top:
+- **Period**: Full year, Q1–Q4, or any single month
+- **Client**: All clients, or just one
+
+The cards, monthly table, chart and category breakdown all update. The "Tax status" row always shows the full year, because that's what the BIR uses.
+
+## 6. Send a report (Report tab)
+1. Pick the **Period** and **Client** in the yellow boxes.
+2. **Excel:** File → Export → Create PDF. **Google Sheets:** File → Download → PDF.
+3. It fits on one A4 page, ready for your accountant, a bank or a visa application.
 
 ## Tips
 - Choose the **8% option in your Q1 return**. You can't switch to it later in the year.

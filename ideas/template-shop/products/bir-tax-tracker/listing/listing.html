@@ -79,15 +79,16 @@
   <div class="callout c-left" style="left:722px;top:582px;font-size:22px">Kaya mo 'yan! 💜</div>
 </section>
 
-<!-- 02 DASHBOARD -->
+<!-- 02 DASHBOARD (filters) -->
 <section class="slide light" id="02-dashboard">
   <div class="logo" style="left:60px;top:40px;font-size:28px;color:var(--black)"><svg width="38" height="36"><use href="#sproutP"/></svg><span><span style="color:var(--ube)">ube</span>wise</span></div>
-  <h1 style="position:absolute;left:60px;top:96px;font-size:50px">Everything at a glance</h1>
-  <p style="position:absolute;left:62px;top:160px;font-size:22px;color:#444">Your income, tax due, next BIR deadline, and the 8%-vs-graduated answer, all on one page.</p>
-  <div class="card" style="left:60px;top:220px;width:900px"><img src="../screens/dashboard.png"></div>
-  <div class="callout c-left" style="left:990px;top:250px;width:250px">Next deadline + exact amount to pay</div>
-  <div class="callout c-left" style="left:990px;top:390px;width:250px;background:var(--teal)">Auto-compares 8% vs graduated</div>
-  <div class="callout c-left" style="left:990px;top:530px;width:250px;background:var(--pink)">Monthly income chart</div>
+  <h1 style="position:absolute;left:60px;top:96px;font-size:50px">A dashboard that <span style="color:var(--coral)">moves</span> with you</h1>
+  <p style="position:absolute;left:62px;top:160px;font-size:22px;color:#444">Pick any quarter, month, or client, and every number and chart updates instantly.</p>
+  <div class="card" style="left:60px;top:220px;width:540px;transform:rotate(-2deg)"><img src="../screens/dashboard.png"></div>
+  <div class="card" style="left:660px;top:232px;width:560px;transform:rotate(1.5deg);border:5px solid var(--yellow)"><img src="../screens/dashboard-filtered.png"></div>
+  <div style="position:absolute;left:560px;top:380px;width:120px;height:120px;border-radius:50%;background:var(--yellow);display:flex;align-items:center;justify-content:center;font-family:Fredoka;font-weight:700;font-size:54px;color:var(--ube);box-shadow:0 10px 24px rgba(0,0,0,.2)">➜</div>
+  <div class="callout c-down" style="left:80px;top:600px">Full year · all clients</div>
+  <div class="callout c-down" style="left:700px;top:600px;background:var(--teal)">Q3 · just one client</div>
 </section>
 
 <!-- 03 QUARTERLY -->
@@ -129,24 +130,41 @@
   <div class="card" style="left:680px;top:70px;width:560px"><img src="../screens/compare.png"></div>
 </section>
 
-<!-- 06 WHAT'S INCLUDED -->
-<section class="slide light" id="06-included">
+<!-- 06 REPORT -->
+<section class="slide" id="06-report">
+  <div class="blob" style="width:520px;height:520px;background:#7B4BB7;right:-170px;bottom:-230px"></div>
+  <div class="logo" style="left:60px;top:40px;font-size:28px"><svg width="38" height="36"><use href="#sprout"/></svg><span>ube<span class="w">wise</span></span></div>
+  <div style="position:absolute;left:60px;top:130px;width:600px">
+    <h1 style="font-size:56px">Send a <span class="y">one-page<br>PDF report</span></h1>
+    <p style="color:#fff;font-size:22px;margin-top:20px;line-height:1.45">Pick a period, then click <b>Save as PDF</b>. Your income, quarterly tax, monthly chart, and top clients fit on one A4 page.</p>
+    <ul class="ticks" style="margin-top:22px">
+      <li>For your accountant</li>
+      <li>Loan, visa &amp; bank requirements</li>
+      <li>Your own year-end review</li>
+    </ul>
+  </div>
+  <div class="card" style="left:760px;top:40px;width:430px;border-radius:10px;transform:rotate(2deg)"><img src="../screens/report.png"></div>
+  <div class="callout c-right" style="left:560px;top:600px;background:var(--coral);color:#fff">📄 Excel &amp; Google Sheets → PDF</div>
+</section>
+
+<!-- 07 WHAT'S INCLUDED -->
+<section class="slide light" id="07-included">
   <div class="logo" style="left:60px;top:40px;font-size:28px;color:var(--black)"><svg width="38" height="36"><use href="#sproutP"/></svg><span><span style="color:var(--ube)">ube</span>wise</span></div>
   <h1 style="position:absolute;left:60px;top:100px;font-size:52px">What you get</h1>
   <div style="position:absolute;left:60px;top:190px;display:grid;grid-template-columns:repeat(3,370px);gap:22px">
-    <div style="background:#fff;border-radius:20px;padding:24px"><div class="fred" style="font-size:44px">📊</div><div class="fred" style="font-size:26px;font-weight:600;color:var(--ube)">Dashboard</div><div style="font-size:17px;margin-top:6px">Totals, tax due, next deadline, and charts</div></div>
+    <div style="background:#fff;border-radius:20px;padding:24px"><div class="fred" style="font-size:44px">📊</div><div class="fred" style="font-size:26px;font-weight:600;color:var(--ube)">Dashboard</div><div style="font-size:17px;margin-top:6px">Filter by quarter, month, or client</div></div>
     <div style="background:#fff;border-radius:20px;padding:24px"><div class="fred" style="font-size:44px">🧾</div><div class="fred" style="font-size:26px;font-weight:600;color:var(--ube)">Income Log</div><div style="font-size:17px;margin-top:6px">500 rows, multi-currency, Form 2307</div></div>
     <div style="background:#fff;border-radius:20px;padding:24px"><div class="fred" style="font-size:44px">🗓️</div><div class="fred" style="font-size:26px;font-weight:600;color:var(--ube)">Quarterly Tax</div><div style="font-size:17px;margin-top:6px">1701Q / 1701A amounts and a payment log</div></div>
     <div style="background:#fff;border-radius:20px;padding:24px"><div class="fred" style="font-size:44px">⚖️</div><div class="fred" style="font-size:26px;font-weight:600;color:var(--ube)">8% vs Graduated</div><div style="font-size:17px;margin-top:6px">See which option saves you more</div></div>
-    <div style="background:#fff;border-radius:20px;padding:24px"><div class="fred" style="font-size:44px">⚙️</div><div class="fred" style="font-size:26px;font-weight:600;color:var(--ube)">Settings</div><div style="font-size:17px;margin-top:6px">Your clients, categories, and currencies</div></div>
+    <div style="background:#fff;border-radius:20px;padding:24px"><div class="fred" style="font-size:44px">📄</div><div class="fred" style="font-size:26px;font-weight:600;color:var(--ube)">PDF Report</div><div style="font-size:17px;margin-top:6px">One A4 page, ready to send</div></div>
     <div style="background:var(--yellow);border-radius:20px;padding:24px"><div class="fred" style="font-size:44px">✨</div><div class="fred" style="font-size:26px;font-weight:600;color:var(--ube)">Bonus: sample file</div><div style="font-size:17px;margin-top:6px">A filled-in example to learn from</div></div>
   </div>
   <svg style="position:absolute;right:50px;top:44px" width="130" height="122"><use href="#buddy"/></svg>
   <div class="foot"><span>✓ Excel 2010+ &nbsp; ✓ Google Sheets &nbsp; ✓ Instant download &nbsp; ✓ Lifetime updates</span><span class="fred" style="font-weight:600">Smart tools. Sweet wins.</span></div>
 </section>
 
-<!-- 07 THUMBNAIL (600x600) -->
-<section class="slide sq" id="07-thumbnail">
+<!-- 08 THUMBNAIL (600x600) -->
+<section class="slide sq" id="08-thumbnail">
   <div class="blob" style="width:380px;height:380px;background:#7B4BB7;right:-130px;top:-130px"></div>
   <div class="logo" style="left:36px;top:30px;font-size:26px"><svg width="34" height="32"><use href="#sprout"/></svg><span>ube<span class="w">wise</span></span></div>
   <h1 style="position:absolute;left:36px;top:96px;font-size:58px">BIR <span class="y">8%</span><br>Tax Tracker</h1>

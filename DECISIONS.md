@@ -4,6 +4,15 @@ Newest first. Each entry records what we decided, why, and the alternatives we c
 
 ---
 
+## D-007: Every product gets interactive filters + a one-page PDF report; Google Sheets via a "copy" link
+**Date:** 2026-11-30
+
+- **Decision:** Dashboards use dropdown filters (period and client) instead of Power BI. Reports are a printable tab saved as PDF, instead of HTML. The Google Sheets version is delivered as a "Make a copy" link.
+- **Why:** These work in both Excel and Google Sheets with nothing to install. PDFs open everywhere and aren't blocked by email. Filters and reports make the product look premium.
+- **Later:** An interactive HTML or web dashboard becomes part of the Phase 3 SaaS (Ubewise Tax / Payroll).
+
+---
+
 ## D-006: First product is the BIR 8% Tax Tracker, sold on Gumroad at ₱349
 **Date:** 2026-11-30 · **Files:** [products/bir-tax-tracker/](ideas/template-shop/products/bir-tax-tracker/)
 
