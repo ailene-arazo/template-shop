@@ -125,3 +125,20 @@ Checked automatically. Web search wasn't available, so trademarks still need a m
 | Etsy / trademarks | ❓ Check manually | ❓ Check manually |
 
 **Summary:** both are more available than Kaya Co., and Sinag Studio is the most available of all three names.
+
+## More names that work internationally (2026-11-30)
+Checked against the official .com registry and Gumroad. Instagram, TikTok, Etsy, and trademarks still need a manual check.
+
+| Name | Idea | .com | Gumroad |
+|---|---|---|---|
+| **Yaywise** ⭐ | "yay" + "wise" = cheerful + smart with money | ✅ yaywise.com | ✅ yaywise |
+| **Tadawise** | "Ta-da!" (done!) + wise | ✅ tadawise.com | ✅ tadawise |
+| **Kayawise** | Kaya ("can do") + wise, so it keeps a Filipino touch | ✅ kayawise.com | ✅ kayawise |
+| **Sayawise** | *Saya* = joy (Filipino) + wise | ✅ sayawise.com | n/a |
+| **Tada Sheets** | Ta-da! Sorted. | ✅ tadasheets.com | ✅ tadasheets |
+| **Yay Sheets** | Short and fun | ✅ yaysheets.com | ✅ yaysheets |
+| **Hooray Sheets** | Celebratory | ✅ hooraysheets.com | ✅ hooraysheets |
+| **TallyJoy** | Tally (count) + joy | ⚠️ only tallyjoyco.com | ❌ taken |
+| Winly | Win + friendly | ⚠️ only winlyco.com | ❌ taken |
+
+Names ending in "Sheets" only cover spreadsheets, so the "-wise" names work better as the main brand.
