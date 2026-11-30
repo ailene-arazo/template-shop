@@ -7,7 +7,7 @@ These are starting ideas from Claude's general knowledge. We haven't checked liv
 ## International (USD)
 | # | Product | Status | Notes |
 |---|---|---|---|
-| 1 | Debt payoff + budget planner | Idea | Etsy's most steady seller. Suggested first product |
+| 1 | Debt payoff + budget planner | Next | Etsy's most steady seller |
 | 2 | Small business bookkeeping | Idea | Income/expense/profit, yearly tax summary |
 | 3 | Small-landlord rent tracker | Idea | Tenants, payments, late fees, repairs |
 | 4 | Family meal + grocery planner | Idea | Weekly menu that creates the grocery list automatically |
@@ -17,7 +17,7 @@ These are starting ideas from Claude's general knowledge. We haven't checked liv
 | # | Product | Status | Notes |
 |---|---|---|---|
 | 6 | Payroll calculator (SSS/PhilHealth/Pag-IBIG) | Idea | Check current official rate tables before building |
-| 7 | Freelancer income + BIR 8% tax tracker | Idea | Few sellers. Suggested first product |
+| 7 | Freelancer income + BIR 8% tax tracker | **Built** | [files](products/bir-tax-tracker/) · ready for Gumroad at ₱349 |
 | 8 | Sari-sari / online seller inventory + profit | Idea | |
 | 9 | Peso household budget | Idea | Paluwagan, utilities, tuition, remittances |
 | 10 | Loan + paluwagan tracker | Idea | Who has paid, whose turn, balances |

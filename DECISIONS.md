@@ -4,6 +4,15 @@ Newest first. Each entry records what we decided, why, and the alternatives we c
 
 ---
 
+## D-006: First product is the BIR 8% Tax Tracker, sold on Gumroad at ₱349
+**Date:** 2026-11-30 · **Files:** [products/bir-tax-tracker/](ideas/template-shop/products/bir-tax-tracker/)
+
+- **Decision:** Launch with product #7 on Gumroad, with a launch price of ₱349 (regular ₱499).
+- **Why:** Few sellers make this kind of product, it solves a real PH pain point (quarterly 1701Q), and Gumroad is free to start.
+- **Next:** Upload to Gumroad, then build #1 (Debt Payoff Planner) for international buyers.
+
+---
+
 ## D-005: Logo is "Sprout-u", mascot is "Ube Buddy"
 **Date:** 2026-11-30 · **Files:** [branding/logo/](branding/logo/) · [brand guide](branding/ubewise-brand-guide.md)
 

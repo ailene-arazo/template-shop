@@ -7,3 +7,5 @@ desktop.ini
 ~$*
 *.tmp.pdf
 *.tmp.png
+__pycache__/
+.render-*.html

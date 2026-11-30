@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  Gumroad listing images for the Ubewise BIR 8% Tax Tracker.
+  Each .slide is exported as a PNG by ../../_shared/export_listing.py
+  Cover = 1280x720 (Gumroad cover, 16:9). Thumbnail = 600x600 (Gumroad square thumbnail).
+-->
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--ube:#6B3FA0;--ubeL:#E6D9F5;--yellow:#ECE21C;--coral:#EC532B;--pink:#F4C2D0;--teal:#80CEC3;--cobalt:#198BD6;--black:#121212}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#ddd;font-family:Poppins,Arial,sans-serif;color:var(--black)}
+  .slide{width:1280px;height:720px;position:relative;overflow:hidden;background:var(--ube);margin-bottom:20px}
+  .slide.sq{width:600px;height:600px}
+  .fred{font-family:Fredoka,Arial,sans-serif}
+  .blob{position:absolute;border-radius:50%}
+  .logo{position:absolute;display:flex;align-items:center;gap:6px;font-family:Fredoka;font-weight:700;letter-spacing:-.5px;color:#fff}
+  .logo .w{color:var(--yellow)}
+  .badge{display:inline-block;font-family:Fredoka;font-weight:600;border-radius:999px;padding:8px 20px;font-size:22px}
+  .laptop{position:absolute}
+  .screen{background:#1d1d1f;border-radius:18px 18px 0 0;padding:14px 14px 18px}
+  .screen img{display:block;width:100%;border-radius:4px}
+  .base{height:22px;background:linear-gradient(#d9d9de,#a9a9b0);border-radius:0 0 22px 22px;margin:0 -50px;position:relative}
+  .base:after{content:"";position:absolute;left:50%;transform:translateX(-50%);top:0;width:140px;height:8px;background:#9a9aa2;border-radius:0 0 8px 8px}
+  .shadow{filter:drop-shadow(0 24px 30px rgba(0,0,0,.35))}
+  .card{position:absolute;background:#fff;border-radius:22px;box-shadow:0 18px 40px rgba(0,0,0,.25);overflow:hidden}
+  .card img{display:block;width:100%}
+  h1{font-family:Fredoka;font-weight:700;color:#fff;line-height:1.02;letter-spacing:-1px}
+  .y{color:var(--yellow)}
+  .ticks{list-style:none}
+  .ticks li{font-size:25px;font-weight:600;color:#fff;margin:12px 0;display:flex;align-items:center;gap:14px}
+  .ticks li:before{content:"✓";display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;
+                   background:var(--yellow);color:var(--ube);font-weight:800;font-size:22px;flex:none}
+  .callout{position:absolute;background:var(--yellow);color:var(--black);font-family:Fredoka;font-weight:600;font-size:24px;
+           padding:12px 22px;border-radius:18px;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+  .callout:after{content:"";position:absolute;width:22px;height:22px;background:var(--yellow);transform:rotate(45deg)}
+  .c-left:after{left:-9px;top:50%;margin-top:-11px}
+  .c-down:after{bottom:-9px;left:40px}
+  .c-up:after{top:-9px;left:40px}
+  .c-right:after{right:-9px;top:50%;margin-top:-11px}
+  .light{background:var(--ubeL)}
+  .light h1{color:var(--ube)}
+  .light .ticks li{color:var(--black)}
+  .foot{position:absolute;bottom:26px;left:60px;right:60px;display:flex;justify-content:space-between;align-items:center;font-size:18px;color:#fff;opacity:.9}
+  .light .foot{color:var(--ube)}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="sprout" viewBox="20 10 180 170"><path d="M58 80 V114 Q58 158 100 158 Q142 158 142 114 V80" stroke="#fff" stroke-width="30" fill="none" stroke-linecap="round"/><path d="M142 64 Q128 30 98 30 Q108 60 142 64Z" fill="#80CEC3"/><path d="M142 64 Q156 22 188 24 Q176 60 142 64Z" fill="#A8E3DA"/></symbol>
+  <symbol id="sproutP" viewBox="20 10 180 170"><path d="M58 80 V114 Q58 158 100 158 Q142 158 142 114 V80" stroke="#6B3FA0" stroke-width="30" fill="none" stroke-linecap="round"/><path d="M142 64 Q128 30 98 30 Q108 60 142 64Z" fill="#80CEC3"/><path d="M142 64 Q156 22 188 24 Q176 60 142 64Z" fill="#5FB8AC"/></symbol>
+  <symbol id="buddy" viewBox="20 30 160 150"><path d="M100 70 Q84 38 60 42 Q70 68 100 70Z" fill="#80CEC3"/><path d="M100 70 Q118 34 144 38 Q130 68 100 70Z" fill="#5FB8AC"/><ellipse cx="100" cy="122" rx="66" ry="54" fill="#6B3FA0"/><circle cx="78" cy="114" r="10" fill="#fff"/><circle cx="80" cy="116" r="5.5" fill="#121212"/><circle cx="122" cy="114" r="10" fill="#fff"/><circle cx="124" cy="116" r="5.5" fill="#121212"/><path d="M82 138 Q100 156 118 138" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="62" cy="136" r="8" fill="#F4C2D0" opacity=".85"/><circle cx="138" cy="136" r="8" fill="#F4C2D0" opacity=".85"/></symbol>
+  <!-- buddy with white outline, for use on purple -->
+  <symbol id="buddyO" viewBox="14 24 172 162"><path d="M100 70 Q84 38 60 42 Q70 68 100 70Z" fill="#80CEC3" stroke="#fff" stroke-width="6"/><path d="M100 70 Q118 34 144 38 Q130 68 100 70Z" fill="#5FB8AC" stroke="#fff" stroke-width="6"/><ellipse cx="100" cy="122" rx="66" ry="54" fill="#6B3FA0" stroke="#fff" stroke-width="6"/><circle cx="78" cy="114" r="10" fill="#fff"/><circle cx="80" cy="116" r="5.5" fill="#121212"/><circle cx="122" cy="114" r="10" fill="#fff"/><circle cx="124" cy="116" r="5.5" fill="#121212"/><path d="M82 138 Q100 156 118 138" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="62" cy="136" r="8" fill="#F4C2D0" opacity=".85"/><circle cx="138" cy="136" r="8" fill="#F4C2D0" opacity=".85"/></symbol>
+</defs></svg>
+
+<!-- 01 COVER (1280x720) -->
+<section class="slide" id="01-cover">
+  <div class="blob" style="width:620px;height:620px;background:#7B4BB7;right:-180px;top:-200px"></div>
+  <div class="blob" style="width:200px;height:200px;background:var(--yellow);left:-70px;bottom:-80px"></div>
+  <div class="logo" style="left:60px;top:44px;font-size:34px"><svg width="46" height="44"><use href="#sprout"/></svg><span>ube<span class="w">wise</span></span></div>
+  <div style="position:absolute;left:60px;top:128px;width:520px">
+    <span class="badge" style="background:var(--yellow)">🇵🇭 For Filipino freelancers</span>
+    <h1 style="font-size:66px;margin-top:22px">Freelancer<br>Income + <span class="y">BIR 8%</span><br>Tax Tracker</h1>
+    <p style="color:#fff;font-size:24px;margin-top:20px;line-height:1.4">Log your income. Know your <b>1701Q</b> tax instantly. No more guessing.</p>
+    <div style="margin-top:26px;display:flex;gap:12px">
+      <span class="badge" style="background:#fff;color:var(--ube);font-size:19px">Excel</span>
+      <span class="badge" style="background:#fff;color:var(--ube);font-size:19px">Google Sheets</span>
+      <span class="badge" style="background:var(--coral);color:#fff;font-size:19px">Instant download</span>
+    </div>
+  </div>
+  <div class="laptop shadow" style="left:610px;top:150px;width:640px">
+    <div class="screen"><img src="../screens/dashboard.png"></div><div class="base"></div>
+  </div>
+  <svg style="position:absolute;left:560px;top:520px" width="150" height="142"><use href="#buddyO"/></svg>
+  <div class="callout c-left" style="left:722px;top:582px;font-size:22px">Kaya mo 'yan! 💜</div>
+</section>
+
+<!-- 02 DASHBOARD -->
+<section class="slide light" id="02-dashboard">
+  <div class="logo" style="left:60px;top:40px;font-size:28px;color:var(--black)"><svg width="38" height="36"><use href="#sproutP"/></svg><span><span style="color:var(--ube)">ube</span>wise</span></div>
+  <h1 style="position:absolute;left:60px;top:96px;font-size:50px">Everything at a glance</h1>
+  <p style="position:absolute;left:62px;top:160px;font-size:22px;color:#444">Your income, tax due, next BIR deadline, and the 8%-vs-graduated answer, all on one page.</p>
+  <div class="card" style="left:60px;top:220px;width:900px"><img src="../screens/dashboard.png"></div>
+  <div class="callout c-left" style="left:990px;top:250px;width:250px">Next deadline + exact amount to pay</div>
+  <div class="callout c-left" style="left:990px;top:390px;width:250px;background:var(--teal)">Auto-compares 8% vs graduated</div>
+  <div class="callout c-left" style="left:990px;top:530px;width:250px;background:var(--pink)">Monthly income chart</div>
+</section>
+
+<!-- 03 QUARTERLY -->
+<section class="slide" id="03-quarterly">
+  <div class="blob" style="width:300px;height:300px;background:#7B4BB7;right:-80px;bottom:-110px"></div>
+  <div class="logo" style="left:60px;top:40px;font-size:28px"><svg width="38" height="36"><use href="#sprout"/></svg><span>ube<span class="w">wise</span></span></div>
+  <h1 style="position:absolute;left:60px;top:96px;font-size:52px">Your <span class="y">1701Q &amp; 1701A</span>, worked out</h1>
+  <p style="position:absolute;left:62px;top:164px;font-size:22px;color:#fff;opacity:.92">Cumulative 8% computation, ₱250,000 deduction, Form 2307 credits, and carry-over. Just like the BIR form.</p>
+  <div class="card" style="left:40px;top:236px;width:1200px"><img src="../screens/quarterly.png"></div>
+  <div class="callout c-up" style="left:690px;top:570px">"TAX TO PAY" for each quarter</div>
+  <div class="callout c-up" style="left:60px;top:570px;background:var(--teal)">Deadlines + filing status</div>
+  <svg style="position:absolute;right:40px;bottom:20px" width="120" height="113"><use href="#buddyO"/></svg>
+</section>
+
+<!-- 04 INCOME LOG -->
+<section class="slide light" id="04-income-log">
+  <div class="logo" style="left:60px;top:40px;font-size:28px;color:var(--black)"><svg width="38" height="36"><use href="#sproutP"/></svg><span><span style="color:var(--ube)">ube</span>wise</span></div>
+  <h1 style="position:absolute;left:60px;top:96px;font-size:50px">Log a payment in 10 seconds</h1>
+  <p style="position:absolute;left:62px;top:160px;font-size:22px;color:#444">Dropdowns for clients and categories. USD, EUR and other currencies convert to ₱ automatically.</p>
+  <div class="card" style="left:60px;top:222px;width:1160px"><img src="../screens/income-log.png"></div>
+  <div class="callout c-up" style="left:70px;top:600px">Pick client from a list</div>
+  <div class="callout c-up" style="left:480px;top:600px;background:var(--teal)">Foreign currency → ₱</div>
+  <div class="callout c-up" style="left:860px;top:600px;background:var(--pink)">Form 2307 withholding</div>
+</section>
+
+<!-- 05 COMPARE -->
+<section class="slide" id="05-compare">
+  <div class="blob" style="width:500px;height:500px;background:#7B4BB7;left:-160px;bottom:-240px"></div>
+  <div class="logo" style="left:60px;top:40px;font-size:28px"><svg width="38" height="36"><use href="#sprout"/></svg><span>ube<span class="w">wise</span></span></div>
+  <div style="position:absolute;left:60px;top:120px;width:560px">
+    <h1 style="font-size:54px">8% or graduated?<br><span class="y">Know in one click.</span></h1>
+    <p style="color:#fff;font-size:22px;margin-top:20px;line-height:1.45">See both options side by side, with OSD or itemized deductions and 3% percentage tax, and how much you save.</p>
+    <ul class="ticks" style="margin-top:22px">
+      <li>2023-onward graduated table</li>
+      <li>Test "what if" income</li>
+      <li>₱3M limit warning</li>
+    </ul>
+  </div>
+  <div class="card" style="left:680px;top:70px;width:560px"><img src="../screens/compare.png"></div>
+</section>
+
+<!-- 06 WHAT'S INCLUDED -->
+<section class="slide light" id="06-included">
+  <div class="logo" style="left:60px;top:40px;font-size:28px;color:var(--black)"><svg width="38" height="36"><use href="#sproutP"/></svg><span><span style="color:var(--ube)">ube</span>wise</span></div>
+  <h1 style="position:absolute;left:60px;top:100px;font-size:52px">What you get</h1>
+  <div style="position:absolute;left:60px;top:190px;display:grid;grid-template-columns:repeat(3,370px);gap:22px">
+    <div style="background:#fff;border-radius:20px;padding:24px"><div class="fred" style="font-size:44px">📊</div><div class="fred" style="font-size:26px;font-weight:600;color:var(--ube)">Dashboard</div><div style="font-size:17px;margin-top:6px">Totals, tax due, next deadline, and charts</div></div>
+    <div style="background:#fff;border-radius:20px;padding:24px"><div class="fred" style="font-size:44px">🧾</div><div class="fred" style="font-size:26px;font-weight:600;color:var(--ube)">Income Log</div><div style="font-size:17px;margin-top:6px">500 rows, multi-currency, Form 2307</div></div>
+    <div style="background:#fff;border-radius:20px;padding:24px"><div class="fred" style="font-size:44px">🗓️</div><div class="fred" style="font-size:26px;font-weight:600;color:var(--ube)">Quarterly Tax</div><div style="font-size:17px;margin-top:6px">1701Q / 1701A amounts and a payment log</div></div>
+    <div style="background:#fff;border-radius:20px;padding:24px"><div class="fred" style="font-size:44px">⚖️</div><div class="fred" style="font-size:26px;font-weight:600;color:var(--ube)">8% vs Graduated</div><div style="font-size:17px;margin-top:6px">See which option saves you more</div></div>
+    <div style="background:#fff;border-radius:20px;padding:24px"><div class="fred" style="font-size:44px">⚙️</div><div class="fred" style="font-size:26px;font-weight:600;color:var(--ube)">Settings</div><div style="font-size:17px;margin-top:6px">Your clients, categories, and currencies</div></div>
+    <div style="background:var(--yellow);border-radius:20px;padding:24px"><div class="fred" style="font-size:44px">✨</div><div class="fred" style="font-size:26px;font-weight:600;color:var(--ube)">Bonus: sample file</div><div style="font-size:17px;margin-top:6px">A filled-in example to learn from</div></div>
+  </div>
+  <svg style="position:absolute;right:50px;top:44px" width="130" height="122"><use href="#buddy"/></svg>
+  <div class="foot"><span>✓ Excel 2010+ &nbsp; ✓ Google Sheets &nbsp; ✓ Instant download &nbsp; ✓ Lifetime updates</span><span class="fred" style="font-weight:600">Smart tools. Sweet wins.</span></div>
+</section>
+
+<!-- 07 THUMBNAIL (600x600) -->
+<section class="slide sq" id="07-thumbnail">
+  <div class="blob" style="width:380px;height:380px;background:#7B4BB7;right:-130px;top:-130px"></div>
+  <div class="logo" style="left:36px;top:30px;font-size:26px"><svg width="34" height="32"><use href="#sprout"/></svg><span>ube<span class="w">wise</span></span></div>
+  <h1 style="position:absolute;left:36px;top:96px;font-size:58px">BIR <span class="y">8%</span><br>Tax Tracker</h1>
+  <div style="position:absolute;left:38px;top:240px"><span class="badge" style="background:var(--yellow);font-size:20px">For PH freelancers</span></div>
+  <div class="card" style="left:36px;top:310px;width:420px;border-radius:14px"><img src="../screens/dashboard.png"></div>
+  <svg style="position:absolute;right:18px;bottom:20px" width="150" height="141"><use href="#buddyO"/></svg>
+</section>
+
+</body>
+</html>
