@@ -114,3 +114,14 @@ Checked automatically. Web search wasn't available, so trademarks still need a m
 | Trademarks (IPOPHL, USPTO) | ❓ Not checked. Search manually |
 
 **Takeaway:** the exact handle "kayaco" is already used on several sites. The brand can stay **Kaya Co.**, with **"Kaya Sheets"** as the handle and domain. This matches the plan to name products under the main brand, and kayasheets.com is available.
+
+## Availability check: alternatives (2026-11-30)
+| Item | Galing & Co. | Sinag Studio |
+|---|---|---|
+| Main .com | ❌ galingco.com taken ("Coming Soon" page) · ✅ **galingandco.com available** | ✅ **sinagstudio.com available** · ✅ sinagstudios.com available |
+| Other domains | ✅ galing.co, galingsheets.com available | ✅ sinagsheets.com available · ❌ getsinag.com taken |
+| Gumroad | ✅ galingco, galingandco, galingsheets all free | ✅ sinagstudio, sinagsheets free |
+| Instagram / TikTok | ❓ Couldn't tell automatically | ❓ Couldn't tell automatically |
+| Etsy / trademarks | ❓ Check manually | ❓ Check manually |
+
+**Summary:** both are more available than Kaya Co., and Sinag Studio is the most available of all three names.
